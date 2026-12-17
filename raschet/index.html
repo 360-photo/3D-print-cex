@@ -48,6 +48,9 @@
   .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; } .go { position:relative; flex:none; display:inline-flex; align-items:center; gap:5px; margin-top:2px; padding:4px 12px 4px 9px; font-size:13px; font-weight:600; color:var(--acc); background:rgba(111,177,255,.12); border:1px solid rgba(111,177,255,.45); border-radius:999px; text-decoration:none; } .go:hover { background:rgba(111,177,255,.24); } .go::after { content:''; position:absolute; inset:-8px; }
   .sh { margin:22px 0 2px; font-size:15px; } summary + .sh { margin-top:4px; } .two .sh { margin-top:8px; }
   .now { display:grid; grid-template-columns:repeat(4,1fr); margin:8px 0 14px; min-height:104px; font-size:13px; color:var(--t2); } .now > div { padding:0 14px 0 7px; } .now b { font-size:14px; font-weight:600; } .now b span { display:none; } .now p { margin-top:2px; line-height:1.4; }
+  /* столб «ваша»: подсвечен тем же голубым, что и окошки ввода; еле заметно, без рамки (просьба пользователя), пока вводят число - чуть ярче */
+  .anw { position:relative; --hb:rgba(111,177,255,.035); --hl:transparent; } .card:has(.ain input:focus) .anw { --hb:rgba(111,177,255,.07); --hl:transparent; }
+  .anw::before { content:""; position:absolute; top:0; right:0; bottom:-4px; width:25%; border-radius:12px; background:var(--hb); border:1px solid var(--hl); transition:background .2s,border-color .2s; pointer-events:none; } .anw > * { position:relative; } .ain input { border-color:rgba(111,177,255,.3); }
   .tmr { margin-left:auto; color:var(--t2); font-size:14px; } .ain .tmr b { display:inline; font-size:18px; font-variant-numeric:tabular-nums; margin-left:4px; } #real[aria-pressed=true] { border-color:var(--acc); color:var(--acc); }
   .btns { display:flex; gap:8px; } #anim { display:block; width:100%; height:350px; margin-top:4px; }
   .scale { display:flex; align-items:center; gap:8px; color:var(--t2); font-size:13px; margin-top:8px; flex-wrap:wrap; } .scale i { width:150px; height:10px; border-radius:5px; } .scale b { width:14px; height:10px; border-radius:3px; background:#d9d5bf; margin-left:12px; }
@@ -58,6 +61,7 @@
   @media (max-width:760px) {
     .way { grid-template-columns:1fr; gap:8px; } .rules { grid-template-columns:1fr; gap:18px; }
     .btns button { padding:7px 10px; font-size:13px; } .tmr { margin-left:0; }
+    .anw::before { bottom:auto; height:var(--ah); } .now > div:last-child { background:var(--hb); border:1px solid var(--hl); border-radius:10px; margin:0 -8px; padding:6px 7px 8px; }
     .now { grid-template-columns:1fr; gap:10px; min-height:270px; align-content:start; } .now > div { padding:0; } .now b span { display:inline; color:var(--t); }
     .ain { flex-direction:column; align-items:stretch; margin-top:16px; } .ain label, .oin label { grid-template-columns:1fr 84px 36px; }
     .oin, .ores { grid-template-columns:1fr; gap:10px; } .opt { flex-direction:column; align-items:flex-start; } .opt .lnk { margin-left:0; padding-left:0; }
@@ -82,8 +86,8 @@
   <section class="modes" id="modes" aria-live="polite"></section>
   <section class="card gap"><div class="ih"><div><h2>Как растёт стенка</h2><p class="cap">Цвет - температура по расчёту, <span id="anK">показ ускорен в 90 раз</span></p></div><div class="btns"><button id="play">Пауза</button><button id="again">Сначала</button><button id="real" aria-pressed="false">Реальная скорость</button></div></div>
     <div class="ain"><b><i></i>Ваша скорость</b><label>Время слоя<input id="oT2" inputmode="numeric" autocomplete="off"><em>с</em></label><label>Скорость<input id="oV2" inputmode="decimal" autocomplete="off"><em>мм/с</em></label><span class="tmr">Прошло печати <b id="anT">0:00:00</b></span></div>
-    <canvas id="anim" role="img" aria-label="Анимация: стенки растут со слоем 80, 60, 55 секунд и с вашим временем слоя, цветом показана температура"></canvas>
-    <div class="now" id="anS"></div>
+    <div class="anw"><canvas id="anim" role="img" aria-label="Анимация: стенки растут со слоем 80, 60, 55 секунд и с вашим временем слоя, цветом показана температура"></canvas>
+    <div class="now" id="anS"></div></div>
     <div class="scale"><span id="sc0"></span><i id="scg"></i><span id="sc1"></span><b></b><span>остыл</span></div><p class="cap" id="anN" style="margin:10px 0 0"></p></section>
   <section class="card txt gap" id="concl"></section>
   <section class="card gap" id="grow"></section>
@@ -228,7 +232,8 @@ function render() {
   $('sc0').textContent = f(XP.tg) + ' °C'; $('sc1').textContent = f(XP.tDep) + ' °C, не остыл'; $('scg').style.background = 'linear-gradient(90deg,' + [0.001,.25,.5,.75,1].map(u => heat(XP.tg + (XP.tDep - XP.tg) * u)).join(',') + ')';
 }
 // Оптимум: самый короткий слой, при котором не остыло не больше чем на risk % сверх режима 80 с и средняя панель не упирается в пределы
-let OPT, OPT3, ownS = 0, ownEq = '', whyOn = false;
+// anS - своя стенка в анимации: открывается с 75 с, чтобы не повторять 80 с; после ввода в любом окошке совпадает с ownS
+let OPT, OPT3, anS = 75, ownS = 0, ownEq = '', whyOn = false;
 function best(h2) {
   const keep = XP.hTop2; XP.hTop2 = h2; const ok = s => R.mode(s).v1 === 'ok';
   let lo = 39, hi = 80; while (hi - lo > 1) { const m = (lo + hi) >> 1; ok(m) ? hi = m : lo = m; }
@@ -263,7 +268,8 @@ function grow() {
 const toV = s => XP.path * 1000 / s;
 function own(skip) {
   const x = R.mode(ownS); ownEq = x.kg > XP.extMax ? 'Недоэкструзия: нужно ' + f(x.kg, 1) + ' кг/ч, экструдер даёт до ' + f(XP.extMax, 1) + ', в слое будут пропуски' : x.v > XP.vMax ? 'Робот не успевает: нужно ' + f(x.v) + ' мм/с, предел ' + f(XP.vMax) : '';
-  const tv = { oS: ownS, oT: String(ownS).replace('.', ','), oV: (toV(ownS) < 1 ? String(+toV(ownS).toPrecision(2)) : toV(ownS).toFixed(1)).replace('.', ',') }; tv.oT2 = tv.oT; tv.oV2 = tv.oV;
+  const n = v => String(v).replace('.', ','), mm = v => n(toV(v) < 1 ? +toV(v).toPrecision(2) : toV(v).toFixed(1));
+  const tv = { oS: ownS, oT: n(ownS), oV: mm(ownS), oT2: n(anS), oV2: mm(anS) };
   for (const k in tv) if (k !== skip) $(k).value = tv[k];
   const say = x.d > XP.bad ? 'Слои сминаются, панель может завалиться' : x.d > XP.risk ? 'Возможна волна, нужна пробная печать' : ownS === 80 ? 'Введите другое число, чтобы сравнить' : ownS > 120 ? 'Слои могут хуже сцепиться, выработка ниже' : ownS > 80 ? 'Остывает лучше, но выработка ниже' : 'Стенка остывает почти как сейчас';
   const eq = x.notes.length ? 'Оборудование даст слой не короче ' + Math.ceil(Math.max(XP.path * 1000 / XP.vMax, x.kg * ownS / XP.extMax)) + ' с, выработка посчитана с этим пределом' : x.lim ? x.lim + ' из ' + PAN.length + ' панелей МФЗ придётся печатать медленнее' : '';
@@ -279,10 +285,10 @@ function own(skip) {
 for (const id of ['oS', 'oT', 'oV', 'oT2', 'oV2']) $(id).addEventListener('input', () => {
   const raw = $(id).value.trim().replace(',', '.'), v = Number(raw), t = id[1] === 'V' ? Math.max(.1, Math.round(toV(v) * 10) / 10) : v, ok = v > 0 && isFinite(v);
   $(id).classList.toggle('err', !ok && raw !== ''); $(id).title = ok ? '' : 'Введите число больше нуля';
-  if (ok) { ownS = t; for (const k of ['oT', 'oV', 'oT2', 'oV2']) $(k).classList.remove('err'); own(id); anOwn(); }
+  if (ok) { ownS = anS = t; for (const k of ['oT', 'oV', 'oT2', 'oV2']) $(k).classList.remove('err'); own(id); anOwn(); }
 });
 for (const id of ['oT', 'oV', 'oT2', 'oV2']) $(id).addEventListener('blur', () => { $(id).classList.remove('err'); $(id).title = ''; own(); });
-$('oB').onclick = () => { ownS = OPT; own(); anOwn(); };
+$('oB').onclick = () => { ownS = anS = OPT; own(); anOwn(); };
 const tx = (x, y, s, o = '') => '<text x="' + x + '" y="' + y + '" ' + o + '>' + s + '</text>';
 const svg = (el, W, H, s) => { el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + s + '</svg>'; };
 const ln = (a, b, c, d, o) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" ' + o + '/>', GR = 'stroke="rgba(255,255,255,.09)"';
@@ -346,9 +352,9 @@ function drawLine() {
 const AN = { w: [], on: !matchMedia('(prefers-reduced-motion: reduce)').matches, seen: true, hold: 0, NL: 80, K: 90 };
 const anNew = (s, own) => { const per = Math.max(2, Math.round(XP.layerH / 0.4)), dz = XP.layerH / 1000 / per;
   return { s, own, per, dz, n: 0, t: s, soft: 0, under: XP.tAir, T: new Float64Array(AN.NL * per + per), B: new Float64Array(AN.NL * per + per) }; };
-function anReset() { AN.hold = 0; AN.time = 0; AN.w = [...MODES.map(s => anNew(s)), anNew(ownS, true)]; }
+function anReset() { AN.hold = 0; AN.time = 0; AN.w = [...MODES.map(s => anNew(s)), anNew(anS, true)]; }
 // сменили свою скорость: её стенка сразу показывает то же прошедшее время, что и остальные
-function anOwn() { const a = AN.w[0], w = anNew(ownS, true); if (a.n) anStep(w, (a.n - 1) * a.s + a.t); AN.w[3] = w; AN.hold = 0; anDraw(); }
+function anOwn() { const a = AN.w[0], w = anNew(anS, true); if (a.n) anStep(w, (a.n - 1) * a.s + a.t); AN.w[3] = w; AN.hold = 0; anDraw(); }
 function anStep(w, dt) {
   const rc = XP.rho * XP.cp, a = XP.kTh / rc, air = XP.tAir, side = 2 * XP.hSide / (XP.beadW / 1000) / rc, hT = w.s >= 80 ? XP.hTop : XP.hTop2, mx = Math.min(1, .4 * w.dz * w.dz / a);
   while (dt > 1e-9) {
@@ -381,10 +387,11 @@ function anDraw() {
   if (ht !== AN.ht) { AN.ht = ht; $('anS').innerHTML = ht; }
   const tt = Math.floor(AN.time + 1e-6), p2 = v => String(v).padStart(2, '0'); $('anT').textContent = Math.floor(tt / 3600) + ':' + p2(Math.floor(tt / 60) % 60) + ':' + p2(tt % 60);
   const c = $('anim'), W = c.clientWidth, H = c.clientHeight, q = devicePixelRatio || 1; if (c.width !== Math.round(W * q)) { c.width = Math.round(W * q); c.height = Math.round(H * q); }
+  c.parentNode.style.setProperty('--ah', H + 'px');
   const x = c.getContext('2d'); x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, W, H); const ff = getComputedStyle(document.body).fontFamily, small = W < 560;
-  const base = H - (small ? 68 : 54), lh = (base - 58) / AN.NL, gw = W / AN.w.length, ww = Math.min(170, gw - (small ? 24 : 92));
+  const base = H - (small ? 68 : 54), lh = (base - 58) / AN.NL, gw = W / AN.w.length, ww = Math.min(170, gw - (small ? 33 : 92));
   x.fillStyle = '#3a3f47'; x.fillRect(0, base, W, 5);
-  AN.w.forEach((w, i) => { const x0 = gw * i + (small ? 4 : (gw - ww - 78) / 2), p = Math.min(1, w.t / w.s), fwd = w.n % 2 === 1;
+  AN.w.forEach((w, i) => { const x0 = gw * i + (small ? 8 : (gw - ww - 78) / 2), p = Math.min(1, w.t / w.s), fwd = w.n % 2 === 1;
     for (let k = 0; k < w.n; k++) { let t = 0; for (let j = 0; j < w.per; j++) t += w.T[k * w.per + j]; t /= w.per;
       const top = k === w.n - 1, wd = top ? ww * p : ww; x.fillStyle = heat(t); x.fillRect(top && !fwd ? x0 + ww - wd : x0, base - (k + 1) * lh, wd, Math.max(1, lh - .7)); }
     const nx = fwd ? x0 + ww * p : x0 + ww * (1 - p), ny = base - w.n * lh; x.fillStyle = '#c9ced6'; x.beginPath(); x.moveTo(nx, ny); x.lineTo(nx - 5, ny - 10); x.lineTo(nx - 5, ny - 24); x.lineTo(nx + 5, ny - 24); x.lineTo(nx + 5, ny - 10); x.fill();
