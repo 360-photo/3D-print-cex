@@ -46,16 +46,21 @@
   .way h3 { margin:0 0 2px; font-size:15px; color:var(--t); } .way .q { font-size:24px; font-weight:700; color:var(--t); line-height:1.2; } .way .q small { font-size:13px; font-weight:400; color:var(--t2); } .way .up { color:#7ee29b; } .way strong { display:block; color:var(--t); font-weight:600; }
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:28px; border-top:1px solid var(--line); padding-top:16px; margin-top:4px; color:var(--t2); } .rules h3 { margin:0 0 6px; font-size:15px; color:var(--t); } .rules ul, .rules ol { margin:0; padding-left:20px; } .rules li + li { margin-top:6px; } .rules b { color:var(--t); }
   .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; } .go { position:relative; flex:none; display:inline-flex; align-items:center; gap:5px; margin-top:2px; padding:4px 12px 4px 9px; font-size:13px; font-weight:600; color:var(--acc); background:rgba(111,177,255,.12); border:1px solid rgba(111,177,255,.45); border-radius:999px; text-decoration:none; } .go:hover { background:rgba(111,177,255,.24); } .go::after { content:''; position:absolute; inset:-8px; }
+  .sh { margin:22px 0 2px; font-size:15px; } summary + .sh { margin-top:4px; } .two .sh { margin-top:8px; }
+  .now { display:grid; grid-template-columns:repeat(4,1fr); margin:8px 0 14px; min-height:104px; font-size:13px; color:var(--t2); } .now > div { padding:0 14px 0 7px; } .now b { font-size:14px; font-weight:600; } .now b span { display:none; } .now p { margin-top:2px; line-height:1.4; }
+  .tmr { margin-left:auto; color:var(--t2); font-size:14px; } .ain .tmr b { display:inline; font-size:18px; font-variant-numeric:tabular-nums; margin-left:4px; } #real[aria-pressed=true] { border-color:var(--acc); color:var(--acc); }
   .btns { display:flex; gap:8px; } #anim { display:block; width:100%; height:350px; margin-top:4px; }
   .scale { display:flex; align-items:center; gap:8px; color:var(--t2); font-size:13px; margin-top:8px; flex-wrap:wrap; } .scale i { width:150px; height:10px; border-radius:5px; } .scale b { width:14px; height:10px; border-radius:3px; background:#d9d5bf; margin-left:12px; }
   .own { margin-top:20px; border-color:rgba(111,177,255,.45); } .oin { display:grid; grid-template-columns:1fr auto auto; gap:20px; align-items:center; } .oin input[type=range] { accent-color:var(--acc); padding:0; min-height:32px; background:none; border:0; }
-  .ores { display:grid; grid-template-columns:200px 1fr 1.2fr; gap:24px; margin-top:14px; align-items:start; } .ores .big { margin-top:4px; } .ores .rk { margin-top:6px; } .ores ul { margin:6px 0 0; padding-left:18px; color:var(--t2); font-size:14px; }
-  .opt { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); color:var(--t2); } .opt b { color:#7ee29b; } .opt button { flex:none; }
+  .ores { display:grid; grid-template-columns:200px 1fr 1fr; gap:32px; margin-top:16px; align-items:center; } .say b { font-weight:600; } .say .sub { margin-top:4px; } .ores .big { margin-top:4px; } .ores .rk { margin-top:6px; }
+  .opt { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); color:var(--t2); } .opt b { color:#7ee29b; } .opt button { flex:none; } .opt p { margin-top:6px; font-size:14px; max-width:76ch; } [hidden] { display:none !important; } .opt .lnk { min-height:0; padding:2px 4px; margin-left:6px; background:none; border:0; color:var(--acc); text-decoration:underline; text-underline-offset:3px; }
   #tip { position:fixed; z-index:9; pointer-events:none; background:#0d0e10; border:1px solid #4a4f58; border-radius:8px; padding:6px 10px; font-size:13px; max-width:260px; }
   @media (max-width:760px) {
     .way { grid-template-columns:1fr; gap:8px; } .rules { grid-template-columns:1fr; gap:18px; }
+    .btns button { padding:7px 10px; font-size:13px; } .tmr { margin-left:0; }
+    .now { grid-template-columns:1fr; gap:10px; min-height:270px; align-content:start; } .now > div { padding:0; } .now b span { display:inline; color:var(--t); }
     .ain { flex-direction:column; align-items:stretch; margin-top:16px; } .ain label, .oin label { grid-template-columns:1fr 84px 36px; }
-    .oin, .ores { grid-template-columns:1fr; gap:10px; } .opt { flex-direction:column; align-items:flex-start; }
+    .oin, .ores { grid-template-columns:1fr; gap:10px; } .opt { flex-direction:column; align-items:flex-start; } .opt .lnk { margin-left:0; padding-left:0; }
     main { padding:18px 12px 32px; } h1 { font-size:21px; } .card { padding:14px 12px; }
     .modes { grid-template-columns:1fr; gap:10px; } .big { font-size:32px; margin-top:2px; }
     .two, .flds { grid-template-columns:1fr; } th, td { padding:7px 3px; font-size:13px; } th:first-child { width:37%; }
@@ -68,32 +73,34 @@
   <div class="hd"><h1>Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1><a class="go" href="../" title="Открыть виртуальный цех"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7.5 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Цех</a></div>
   <p class="lead" id="lead"></p>
   <section class="card own gap">
-    <h2>Проверьте свою скорость</h2><p class="cap">Двигайте ползунок или введите число: время слоя и скорость связаны. Скорость дана для средней панели МФЗ</p>
+    <h2>Проверьте свою скорость</h2><p class="cap">Введите время слоя или скорость для средней панели МФЗ</p>
     <div class="oin"><input type="range" id="oS" min="40" max="120" step="1" aria-label="Время слоя, секунд">
       <label>Время слоя<input id="oT" inputmode="numeric" autocomplete="off"><em>с</em></label><label>Скорость<input id="oV" inputmode="decimal" autocomplete="off"><em>мм/с</em></label></div>
     <div class="ores" id="oR" aria-live="polite"></div>
     <div class="opt"><div id="oO"></div><button id="oB">Показать оптимум</button></div>
   </section>
   <section class="modes" id="modes" aria-live="polite"></section>
-  <section class="card gap"><div class="ih"><div><h2>Как растёт стенка</h2><p class="cap">Роботы начали одновременно. Цвет - температура по расчёту, показ ускорен в 90 раз</p></div><div class="btns"><button id="play">Пауза</button><button id="again">Сначала</button></div></div>
-    <div class="ain"><b><i></i>Ваша скорость</b><label>Время слоя<input id="oT2" inputmode="numeric" autocomplete="off"><em>с</em></label><label>Скорость<input id="oV2" inputmode="decimal" autocomplete="off"><em>мм/с</em></label></div>
+  <section class="card gap"><div class="ih"><div><h2>Как растёт стенка</h2><p class="cap">Цвет - температура по расчёту, <span id="anK">показ ускорен в 90 раз</span></p></div><div class="btns"><button id="play">Пауза</button><button id="again">Сначала</button><button id="real" aria-pressed="false">Реальная скорость</button></div></div>
+    <div class="ain"><b><i></i>Ваша скорость</b><label>Время слоя<input id="oT2" inputmode="numeric" autocomplete="off"><em>с</em></label><label>Скорость<input id="oV2" inputmode="decimal" autocomplete="off"><em>мм/с</em></label><span class="tmr">Прошло печати <b id="anT">0:00:00</b></span></div>
     <canvas id="anim" role="img" aria-label="Анимация: стенки растут со слоем 80, 60, 55 секунд и с вашим временем слоя, цветом показана температура"></canvas>
-    <div class="scale"><span id="sc0"></span><i id="scg"></i><span id="sc1"></span><b></b><span>остыл</span></div></section>
+    <div class="now" id="anS"></div>
+    <div class="scale"><span id="sc0"></span><i id="scg"></i><span id="sc1"></span><b></b><span>остыл</span></div><p class="cap" id="anN" style="margin:10px 0 0"></p></section>
   <section class="card txt gap" id="concl"></section>
   <section class="card gap" id="grow"></section>
-  <section class="card gap"><h2>Трое суток одного робота</h2><p class="cap">Яркое - печать панели, серое - обслуживание. Число справа - сколько панелей успевает робот</p><div id="line"></div></section>
-  <section class="two">
-    <div class="card"><h2>Выработка, м² в сутки</h2><p class="cap">Бледный столбик - только арифметика, яркий - с обслуживанием и пределами оборудования</p><div id="bars"></div></div>
-    <div class="card"><h2>Температура стенки сверху вниз</h2><p class="cap">В момент, когда ложится новый слой. Точка - до этой глубины пластик не остыл</p><div id="prof"></div></div>
-  </section>
-  <section class="card gap"><h2>Верх стенки в разрезе</h2><p class="cap" id="stripCap"></p><div id="strip"></div></section>
-  <section class="card gap"><h2>Все показатели</h2><div id="tbl"></div></section>
-  <section class="card txt gap" id="check"></section>
+  <section class="card gap"><details id="dG"><summary><span><h2>Графики</h2><span class="cap">Загрузка робота, выработка, температура стенки</span></span><span class="tg"></span></summary>
+  <h3 class="sh">Трое суток одного робота</h3><p class="cap">Яркое - печать, серое - обслуживание, справа - сколько панелей успевает робот</p><div id="line"></div>
+  <div class="two">
+    <div><h3 class="sh">Выработка, м² в сутки</h3><p class="cap">Бледный столбик - только арифметика, яркий - с учётом всего</p><div id="bars"></div></div>
+    <div><h3 class="sh">Температура стенки сверху вниз</h3><p class="cap">Точка - до этой глубины пластик не остыл</p><div id="prof"></div></div>
+  </div>
+  <h3 class="sh">Верх стенки в разрезе</h3><p class="cap" id="stripCap"></p><div id="strip"></div></details></section>
+  <section class="card gap"><details><summary><span><h2>Все показатели</h2><span class="cap">Таблица для слоя 80, 60 и 55 с</span></span><span class="tg"></span></summary><div id="tbl"></div></details></section>
+  <section class="card txt gap"><details><summary><span><h2>Как проверить в цехе</h2><span class="cap">Пробная печать одной панели в трёх режимах</span></span><span class="tg"></span></summary><div id="check"></div></details></section>
   <section class="card gap">
-    <div class="ih"><div><h2>Исходные данные</h2><p class="cap">Измените любое число, расчёт обновится сразу</p></div><button id="reset" title="Вернуть все числа, с которыми страница открылась">Вернуть исходные</button></div>
-    <div class="flds" id="flds"></div>
+    <details><summary><span><h2>Исходные данные</h2><span class="cap">Измените любое число, расчёт обновится сразу</span></span><span class="tg"></span></summary><button id="reset" title="Вернуть все числа, с которыми страница открылась">Вернуть исходные</button>
+    <div class="flds" id="flds"></div></details>
   </section>
-  <section class="card txt" id="about"></section>
+  <section class="card txt gap"><details><summary><span><h2>Что учтено в расчёте</h2><span class="cap">Допущения и границы расчёта</span></span><span class="tg"></span></summary><div id="about"></div></details></section>
 </main>
 <div id="tip" hidden></div>
 <script>
@@ -196,15 +203,13 @@ function render() {
   R = calc(); const r = R.res, [b, m60, m55] = r, sl = x => f(hotLayers(x));
   $('lead').innerHTML = 'Цех делает ' + f(XP.q0) + ' м² панелей в сутки. Здесь посчитано, сколько получится, если печатать PETG быстрее, и успеет ли слой остыть.';
   $('modes').innerHTML = r.map(x => '<div class="card mode"><div class="top"><span class="nm"><i style="background:' + COL[x.s] + '"></i>' + x.s + ' с на слой</span><span class="vd ' + x.v1 + '">' + x.vt + '</span></div>' +
-    '<div class="big">' + f(x.q) + '<small>м² в сутки</small></div><div class="sub">Не успевает остыть: верхние ' + f(x.cm.soft) + ' мм' + (x.s === 80 ? '' : ' (' + sg(x.d) + ' %)') + '</div>' + risk(x) +
+    '<div class="big">' + f(x.q) + '<small>м² в сутки</small></div>' + risk(x) +
     x.notes.map(n => '<div class="nt">' + n + '</div>').join('') + '</div>').join('');
   const fine = m60.v1 === 'ok' && m55.v1 === 'ok', lim = m60.notes.length || m55.notes.length;
   $('concl').innerHTML = '<h2>Вывод</h2><p>' + (fine ? '<b>При этих данных расчёт не показывает риска брака.</b> Это нужно подтвердить пробной печатью.' :
       lim ? '<b>При этих данных не хватает оборудования:</b> скорость или расход выше предела, подробности в карточках.' :
-      '<b>Выработка растёт, но стенка не успевает остывать.</b> Чем больше слоёв не остыло, тем сильнее стенка оседает под соплом: слои сминаются, появляется волна.') + '</p>' +
-    '<p>Если считать только время слоя, получится ' + f(m60.qi) + ' м² при 60 с и ' + f(m55.qi) + ' м² при 55 с. Но обслуживание между панелями (' + f(XP.service, 1) + ' ч) не ускоряется, а самые крупные панели упираются в пределы оборудования. Поэтому выходит ' + f(m60.q) + ' и ' + f(m55.q) + ' м², и только если нет брака.</p>' +
-    (m60.lim + m55.lim ? '<p>При 60 с у ' + m60.lim + ' из ' + PAN.length + ' панелей МФЗ не хватит скорости робота или подачи экструдера, при 55 с - у ' + m55.lim + '. Их придётся печатать медленнее, в выработке это учтено.</p>' : '') +
-    '';
+      '<b>Печатать быстрее можно, но стенка не успевает остывать:</b> слои сминаются, появляется волна.') + '</p>' +
+    '<p>Слой 60 с даст ' + f(m60.q) + ' м², 55 с - ' + f(m55.q) + ' м² в сутки, если не будет брака. Прибавку ограничивают обслуживание (' + f(XP.service, 1) + ' ч на панель) и пределы робота и экструдера на крупных панелях. Это расчёт, его нужно подтвердить пробной печатью.</p>';
   const row = (n, g, c) => '<tr' + (c ? ' class="k"' : '') + '><th scope="row">' + n + '</th>' + r.map(x => '<td>' + g(x) + '</td>').join('') + '</tr>';
   $('tbl').innerHTML = '<table><tr><th></th>' + r.map(x => '<th scope="col">' + x.s + ' с</th>').join('') + '</tr>' +
     row('Выработка с учётом всего', x => f(x.q) + ' м²', 1) + row('Выработка, только арифметика', x => f(x.qi) + ' м²') +
@@ -212,17 +217,18 @@ function render() {
     row('Скорость печати', x => f(x.v) + ' мм/с') + row('Расход экструдера', x => f(x.kg, 1) + ' кг/ч') + row('Загрузка экструдера', x => f(x.kg / XP.extMax * 100) + ' %') +
     row('Панелей МФЗ, где не хватит робота или экструдера', x => x.lim + ' из ' + PAN.length) + row('Слой под соплом', x => f(x.cm.under) + ' °C') + row('Не остыло сверху', x => f(x.cm.soft) + ' мм') + row('Не остыло слоёв', sl) +
     row('Не остыло больше, чем при 80 с', x => x.s === 80 ? '-' : sg(x.d) + ' %') + row('Риск относительно границы брака', x => x.s === 80 ? '-' : f(Math.max(0, x.d / XP.bad), 1)) + '</table>';
-  $('check').innerHTML = '<h2>Как проверить в цехе</h2><p>Напечатать одну и ту же панель на трёх роботах со слоем 80, 60 и 55 с и сравнить:</p><ul>' +
+  $('check').innerHTML = '<p>Напечатать одну и ту же панель на трёх роботах со слоем 80, 60 и 55 с и сравнить:</p><ul>' +
     '<li>температуру слоя под соплом пирометром (по расчёту ' + r.map(x => f(x.cm.under)).join(', ') + ' °C);</li><li>высоту готовой панели с проектной;</li><li>отклонение стенки от плоскости линейкой 1 м;</li><li>волну, сминание слоёв и массу.</li></ul>';
-  $('about').innerHTML = '<h2>Что учтено в расчёте</h2><p>Это оценка, а не измерение. Стенка считается толщиной в один проход сопла; перегрев в углах и разгон робота на изломах не учтены, в жизни результат может быть хуже.</p>' +
+  $('about').innerHTML = '<p>Это оценка, а не измерение. Стенка считается толщиной в один проход сопла; перегрев в углах и разгон робота на изломах не учтены, в жизни результат может быть хуже.</p>' +
     '<p>Слой 80 с принят за рабочий режим. Границы «риск брака» (+' + f(XP.risk) + ' %) и «брак вероятен» (+' + f(XP.bad) + ' %) - допущения, в цехе они не проверены.</p><p>Шкала риска показывает, насколько режим выходит за границу брака. Это не процент вероятности: для него нужна статистика брака по пробным печатям.</p>' +
     '<p>Число роботов выведено из сегодняшней выработки: роботов, печатающих круглосуточно, примерно ' + f(R.nEff) + '.</p><p>Размеры панели, путь слоя и запас подачи - средние по 158 файлам G-кода МФЗ. Время обслуживания и свойства пластика приняты, их нужно уточнить.</p>';
-  OPT = best(XP.hTop2); OPT3 = best(XP.hTop * 3); ownS = ownS || OPT; own(); grow();
-  draw(); anReset(); if (!AN.on) AN.w.forEach(w => anStep(w, AN.NL * 55 - 1)); anDraw();
+  OPT = best(XP.hTop2); OPT3 = best(XP.hTop * 3); ownS = ownS || 80; own(); grow();
+  $('anN').textContent = 'Подсказки - это расчёт, а не наблюдение за печатью';
+  draw(); anReset(); if (!AN.on) anGo(AN.NL * 55 - 1); anDraw();
   $('sc0').textContent = f(XP.tg) + ' °C'; $('sc1').textContent = f(XP.tDep) + ' °C, не остыл'; $('scg').style.background = 'linear-gradient(90deg,' + [0.001,.25,.5,.75,1].map(u => heat(XP.tg + (XP.tDep - XP.tg) * u)).join(',') + ')';
 }
 // Оптимум: самый короткий слой, при котором не остыло не больше чем на risk % сверх режима 80 с и средняя панель не упирается в пределы
-let OPT, OPT3, ownS = 0;
+let OPT, OPT3, ownS = 0, ownEq = '', whyOn = false;
 function best(h2) {
   const keep = XP.hTop2; XP.hTop2 = h2; const ok = s => R.mode(s).v1 === 'ok';
   let lo = 39, hi = 80; while (hi - lo > 1) { const m = (lo + hi) >> 1; ok(m) ? hi = m : lo = m; }
@@ -239,7 +245,7 @@ function grow() {
   w.push(way('Печатать две панели по очереди', q(60, srv), 'Слой одной панели 60 с, но каждая стенка остывает 120 с', 'G-код на две панели, обе помещаются в зону робота', 'Нити и наплывы на переходах. Если печать остановится, пострадают обе панели'));
   if (srv2 < srv && OPT3 < OPT) w.push(way('Всё вместе: обдув, слой ' + OPT3 + ' с, быстрая смена', q(OPT3, srv2), 'Верхняя оценка, если каждый шаг подтвердится', 'Сначала проверить каждый шаг отдельно', 'Всё перечисленное выше'));
   const open = $('grow').querySelector('details')?.open, top = Math.max(...w.map(h => h[0]));
-  $('grow').innerHTML = '<details' + (open ? ' open' : '') + '><summary><span><h2>Как увеличить выработку</h2><span class="cap">Вариантов: ' + w.length + ', до ' + f(top) + ' м² в сутки вместо ' + f(XP.q0) + '. Что нужно, за чем следить и с чего начать</span></span><span class="tg"></span></summary><p class="cap">Расчёт для того же числа роботов и без брака</p><div class="ways">' + w.map(h => h[1]).join('') + '</div>' +
+  $('grow').innerHTML = '<details' + (open ? ' open' : '') + '><summary><span><h2>Как увеличить выработку</h2><span class="cap">Вариантов: ' + w.length + ', до ' + f(top) + ' м² в сутки вместо ' + f(XP.q0) + '</span></span><span class="tg"></span></summary><p class="cap">Расчёт для того же числа роботов и без брака</p><div class="ways">' + w.map(h => h[1]).join('') + '</div>' +
     '<div class="rules"><div><h3>Что важно соблюсти</h3><ul>' +
     '<li><b>Время слоя.</b> Без усиления обдува не короче ' + OPT + ' с. Задавать нужно время слоя, а не скорость: путь у панелей разный.</li>' +
     '<li><b>Температура.</b> Слой под соплом не горячее примерно ' + f(R.mode(OPT).cm.under) + ' °C. Это оценка, её нужно сверить пирометром с хорошей панелью при 80 с.</li>' +
@@ -256,18 +262,19 @@ function grow() {
 }
 const toV = s => XP.path * 1000 / s;
 function own(skip) {
-  const x = R.mode(ownS), li = [];
+  const x = R.mode(ownS); ownEq = x.kg > XP.extMax ? 'Недоэкструзия: нужно ' + f(x.kg, 1) + ' кг/ч, экструдер даёт до ' + f(XP.extMax, 1) + ', в слое будут пропуски' : x.v > XP.vMax ? 'Робот не успевает: нужно ' + f(x.v) + ' мм/с, предел ' + f(XP.vMax) : '';
   const tv = { oS: ownS, oT: String(ownS).replace('.', ','), oV: (toV(ownS) < 1 ? String(+toV(ownS).toPrecision(2)) : toV(ownS).toFixed(1)).replace('.', ',') }; tv.oT2 = tv.oT; tv.oV2 = tv.oV;
   for (const k in tv) if (k !== skip) $(k).value = tv[k];
-  if (x.d > XP.bad) li.push('Слои сминаются под соплом, появляется волна', 'Панель может потерять высоту или завалиться'); else if (x.d > XP.risk) li.push('Возможны волна и небольшое сминание слоёв', 'Сначала нужна пробная печать'); else li.push(ownS > 80 ? 'Стенка остывает лучше, чем сейчас, но выработка ниже' : ownS === 80 ? 'Сегодняшний режим' : 'Стенка остывает почти как сейчас');
-  if (ownS > 120) li.push('Слой сильно остывает: следующий может хуже с ним сцепиться');
-  if (x.notes.length) li.push('Для средней панели это быстрее, чем может оборудование: слой не короче ' + Math.ceil(Math.max(XP.path * 1000 / XP.vMax, x.kg * ownS / XP.extMax)) + ' с. Выработка показана с учётом этого предела');
-  if (x.lim && x.lim < PAN.length) li.push('Не хватит скорости робота или подачи экструдера: ' + x.lim + ' из ' + PAN.length + ' панелей МФЗ, их придётся замедлить');
+  const say = x.d > XP.bad ? 'Слои сминаются, панель может завалиться' : x.d > XP.risk ? 'Возможна волна, нужна пробная печать' : ownS === 80 ? 'Введите другое число, чтобы сравнить' : ownS > 120 ? 'Слои могут хуже сцепиться, выработка ниже' : ownS > 80 ? 'Остывает лучше, но выработка ниже' : 'Стенка остывает почти как сейчас';
+  const eq = x.notes.length ? 'Оборудование даст слой не короче ' + Math.ceil(Math.max(XP.path * 1000 / XP.vMax, x.kg * ownS / XP.extMax)) + ' с, выработка посчитана с этим пределом' : x.lim ? x.lim + ' из ' + PAN.length + ' панелей МФЗ придётся печатать медленнее' : '';
   const dq = x.q - XP.q0;
   $('oR').innerHTML = '<div><span class="vd ' + x.v1 + '">' + x.vt + '</span><div class="big">' + f(x.q) + '<small>м² в сутки</small></div><div class="sub">' + (Math.round(dq) ? sg(dq) + ' м² к сегодняшним ' + f(XP.q0) : 'как сегодня') + '</div></div>' +
-    '<div><div class="sub">' + (x.cm.soft < XP.layerH ? 'Слой успевает остыть полностью' : 'Не успевает остыть: верхние ' + f(x.cm.soft) + ' мм' + (x.cm.all ? ' и больше' : ownS === 80 ? '' : ' (' + sg(x.d) + ' %)')) + '</div>' + risk(x) + '</div><div><b>Чего ждать</b><ul>' + li.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
+    '<div>' + risk(x) + '</div><div class="say"><b>' + say + '</b>' + (eq ? '<div class="sub">' + eq + '</div>' : '') + '</div>';
   const o = R.mode(OPT);
-  $('oO').innerHTML = (OPT < 80 ? '<b>Оптимально по расчёту: ' + OPT + ' с на слой (' + f(toV(OPT)) + ' мм/с), ' + f(o.q) + ' м² в сутки.</b> Это самый быстрый режим, при котором не остыло не больше чем на ' + f(XP.risk) + ' % сверх сегодняшнего' : '<b>Оптимально по расчёту: 80 с на слой, как сейчас.</b> Быстрее растёт риск брака') + (XP.hTop2 < XP.hTop * 3 && OPT3 < OPT ? '. Если усилить обдув верха втрое, можно дойти до ' + OPT3 + ' с.' : '.') + ' Начинать с пробной печати.';
+  const up = XP.hTop2 < XP.hTop * 3 && OPT3 < OPT ? ' С обдувом втрое сильнее по расчёту можно дойти до ' + OPT3 + ' с.' : '';
+  $('oO').innerHTML = '<b>Оптимум: ' + OPT + ' с на слой, ' + f(o.q) + ' м² в сутки</b> <button class="lnk" id="oW" aria-expanded="' + whyOn + '">Почему?</button><p' + (whyOn ? '' : ' hidden') + '>' +
+    (OPT < 80 ? 'При ' + OPT + ' с не успевают остыть верхние ' + f(o.cm.soft) + ' мм стенки, сейчас - ' + f(R.res[0].cm.soft) + ' мм. Ещё быстрее - прибавка больше ' + f(XP.risk) + ' %, растёт риск волны. Порог ' + f(XP.risk) + ' % - допущение, его проверит пробная печать.' : 'Если печатать быстрее, не остынет больше чем на ' + f(XP.risk) + ' % сверх сегодняшнего или не хватит оборудования.') + up + '</p>';
+  $('oW').onclick = () => { whyOn = !whyOn; $('oW').setAttribute('aria-expanded', whyOn); $('oO').querySelector('p').hidden = !whyOn; };
 }
 for (const id of ['oS', 'oT', 'oV', 'oT2', 'oV2']) $(id).addEventListener('input', () => {
   const raw = $(id).value.trim().replace(',', '.'), v = Number(raw), t = id[1] === 'V' ? Math.max(.1, Math.round(toV(v) * 10) / 10) : v, ok = v > 0 && isFinite(v);
@@ -286,6 +293,7 @@ function heat(t) {
   return 'rgb(' + st[i].map((v, j) => Math.round(v + (st[i + 1][j] - v) * (u - i))).join(',') + ')';
 }
 function draw() {
+  if (!$('line').clientWidth) return; // раздел свёрнут, нарисуется при раскрытии
   const r = R.res; drawLine();
   { // выработка
     const el = $('bars'), W = el.clientWidth, H = 250, L = 34, T = 18, B = 26, mx = Math.max(...r.flatMap(x => [x.q, x.qi])) * 1.08, st = step(mx), Y = v => T + (1 - v / mx) * (H - T - B), gw = (W - L) / 3, bw = Math.min(42, gw / 2.6);
@@ -337,15 +345,15 @@ function drawLine() {
 // --- анимация: тот же расчёт остывания, что и в cool(), но шаг за шагом от пустого стола
 const AN = { w: [], on: !matchMedia('(prefers-reduced-motion: reduce)').matches, seen: true, hold: 0, NL: 80, K: 90 };
 const anNew = (s, own) => { const per = Math.max(2, Math.round(XP.layerH / 0.4)), dz = XP.layerH / 1000 / per;
-  return { s, own, per, dz, n: 0, t: s, soft: 0, T: new Float64Array(AN.NL * per + per), B: new Float64Array(AN.NL * per + per) }; };
-function anReset() { AN.hold = 0; AN.w = [...MODES.map(s => anNew(s)), anNew(ownS, true)]; }
+  return { s, own, per, dz, n: 0, t: s, soft: 0, under: XP.tAir, T: new Float64Array(AN.NL * per + per), B: new Float64Array(AN.NL * per + per) }; };
+function anReset() { AN.hold = 0; AN.time = 0; AN.w = [...MODES.map(s => anNew(s)), anNew(ownS, true)]; }
 // сменили свою скорость: её стенка сразу показывает то же прошедшее время, что и остальные
 function anOwn() { const a = AN.w[0], w = anNew(ownS, true); if (a.n) anStep(w, (a.n - 1) * a.s + a.t); AN.w[3] = w; AN.hold = 0; anDraw(); }
 function anStep(w, dt) {
   const rc = XP.rho * XP.cp, a = XP.kTh / rc, air = XP.tAir, side = 2 * XP.hSide / (XP.beadW / 1000) / rc, hT = w.s >= 80 ? XP.hTop : XP.hTop2, mx = Math.min(1, .4 * w.dz * w.dz / a);
   while (dt > 1e-9) {
     if (w.t >= w.s) { if (w.n >= AN.NL) return;
-      let d = 0; for (let i = 0; i < w.n * w.per; i++) if (w.T[i] > XP.tg) { d = w.n * w.per - i; break; } w.soft = d * w.dz * 1000;
+      let d = 0; for (let i = 0; i < w.n * w.per; i++) if (w.T[i] > XP.tg) { d = w.n * w.per - i; break; } w.soft = d * w.dz * 1000; if (w.n) w.under = w.T[w.n * w.per - 1 - Math.floor(w.per / 2)];
       for (let j = 0; j < w.per; j++) w.T[w.n * w.per + j] = XP.tDep; w.n++; w.t = 0; }
     const d = Math.min(dt, mx, w.s - w.t), n = w.n * w.per, T = w.T, B = w.B;
     for (let i = 0; i < n; i++) { const lo = i ? T[i - 1] : air + 15;
@@ -353,28 +361,52 @@ function anStep(w, dt) {
     w.T = B; w.B = T; w.t += d; dt -= d; if (w.s - w.t < 1e-6) w.t = w.s;
   }
 }
+// что происходит со стенкой прямо сейчас. Сравнение с режимом 80 с: глубина неостывшего и температура слоя под соплом
+const GOOD = ['#7ee29b', '#1c3a26'], WARN = ['#ffc766', '#453417'], BAD = ['#ff8a82', '#4a2224'];
+function anRisk(w) {
+  const ref = R.res[0].cm, d = (Math.max(w.soft, XP.layerH) / Math.max(ref.soft, XP.layerH) - 1) * 100, up = f(w.under), dt = Math.round(w.under - ref.under), hot = dt > 0 ? ', на ' + dt + ' °C горячее, чем при 80 с' : '', nL = Math.round(w.soft / XP.layerH);
+  let a;
+  if (w.n < 5) a = ['Первые слои', 'старт', 'Тепло уходит в стол, слой быстро твердеет', GOOD, '✓ '];
+  else if (d > XP.bad * 1.5) a = ['Стенка оседает', 'оседает', 'Не остыло ' + nL + ' слоёв подряд, под соплом ' + up + ' °C. Возможны потеря высоты, наклон и завал панели', BAD, '! '];
+  else if (d > XP.bad) a = ['Слой расплывается', 'плывёт', 'Под соплом ' + up + ' °C' + hot + '. Сопло вдавливает мягкий слой, он выходит шире - похоже на переэкструзию', BAD, '! '];
+  else if (d > XP.risk) a = ['Перегрев слоя', 'перегрев', 'Под соплом ' + up + ' °C' + hot + '. Слой мягче обычного, возможна волна', WARN, '! '];
+  else if (w.own && w.s > 120) a = ['Слой переостыл', 'холодный', 'Под соплом ' + up + ' °C. Новый слой может хуже сцепиться, возможны трещины между слоями', WARN, '! '];
+  else if (d > 3 || dt > 3) a = ['Тепло копится', 'греется', 'Под соплом ' + up + ' °C' + hot + '. Форма пока держится', GOOD, '✓ '];
+  else a = ['Остывает нормально', 'норма', 'Под соплом ' + up + ' °C, слой держит форму', GOOD, '✓ '];
+  if (w.own && ownEq) { a[2] += '. ' + ownEq; if (a[3] === GOOD) { a[0] = 'Выше предела'; a[1] = 'предел'; a[3] = BAD; a[4] = '! '; } }
+  return a;
+}
 function anDraw() {
+  const hs = AN.w.map(anRisk), ht = hs.map((a, i) => '<div><b style="color:' + a[3][0] + '"><span>' + f(AN.w[i].s, AN.w[i].s % 1 ? 1 : 0) + ' с' + (AN.w[i].own ? ', ваша' : '') + ': </span>' + a[0] + '</b><p>' + a[2] + '</p></div>').join('');
+  if (ht !== AN.ht) { AN.ht = ht; $('anS').innerHTML = ht; }
+  const tt = Math.floor(AN.time + 1e-6), p2 = v => String(v).padStart(2, '0'); $('anT').textContent = Math.floor(tt / 3600) + ':' + p2(Math.floor(tt / 60) % 60) + ':' + p2(tt % 60);
   const c = $('anim'), W = c.clientWidth, H = c.clientHeight, q = devicePixelRatio || 1; if (c.width !== Math.round(W * q)) { c.width = Math.round(W * q); c.height = Math.round(H * q); }
   const x = c.getContext('2d'); x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, W, H); const ff = getComputedStyle(document.body).fontFamily, small = W < 560;
-  const base = H - 54, lh = (base - 46) / AN.NL, gw = W / AN.w.length, ww = Math.min(170, gw - (small ? 24 : 92));
+  const base = H - (small ? 68 : 54), lh = (base - 58) / AN.NL, gw = W / AN.w.length, ww = Math.min(170, gw - (small ? 24 : 92));
   x.fillStyle = '#3a3f47'; x.fillRect(0, base, W, 5);
   AN.w.forEach((w, i) => { const x0 = gw * i + (small ? 4 : (gw - ww - 78) / 2), p = Math.min(1, w.t / w.s), fwd = w.n % 2 === 1;
     for (let k = 0; k < w.n; k++) { let t = 0; for (let j = 0; j < w.per; j++) t += w.T[k * w.per + j]; t /= w.per;
       const top = k === w.n - 1, wd = top ? ww * p : ww; x.fillStyle = heat(t); x.fillRect(top && !fwd ? x0 + ww - wd : x0, base - (k + 1) * lh, wd, Math.max(1, lh - .7)); }
     const nx = fwd ? x0 + ww * p : x0 + ww * (1 - p), ny = base - w.n * lh; x.fillStyle = '#c9ced6'; x.beginPath(); x.moveTo(nx, ny); x.lineTo(nx - 5, ny - 10); x.lineTo(nx - 5, ny - 24); x.lineTo(nx + 5, ny - 24); x.lineTo(nx + 5, ny - 10); x.fill();
-    const hs = Math.min(w.n, w.soft / XP.layerH) * lh, bx = x0 + ww + 6; if (hs > 1) { x.strokeStyle = '#ff5a50'; x.lineWidth = 2; x.beginPath(); x.moveTo(bx - 3, ny); x.lineTo(bx + 2, ny); x.lineTo(bx + 2, ny + hs); x.lineTo(bx - 3, ny + hs); x.stroke();
-      x.fillStyle = '#eceef1'; x.font = '600 ' + (small ? 11 : 14) + 'px ' + ff; if (small) { x.save(); x.translate(bx + 13, ny + hs / 2); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText(f(w.soft) + ' мм', 0, 0); x.restore(); x.textAlign = 'left'; } else { x.fillText(f(w.soft) + ' мм', bx + 10, ny + hs / 2 + 1); x.font = '12px ' + ff; x.fillStyle = '#b4bac2'; x.fillText('не остыло', bx + 10, ny + hs / 2 + 16); } }
-    x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(w.own ? '--acc' : '--m' + w.s); x.fillRect(x0, base + 16, 10, 10); x.fillStyle = '#eceef1'; x.font = '600 13px ' + ff; x.fillText(f(w.s, w.s % 1 ? 1 : 0) + ' с' + (w.own && !small ? ', ваша' : ''), x0 + 15, base + 26); x.font = '12px ' + ff; x.fillStyle = '#b4bac2'; x.fillText(small ? w.n + ' сл.' : 'слоёв ' + w.n + ', высота ' + f(w.n * XP.layerH / 10) + ' см', x0, base + 44);
+    const rk = hs[i], rt = rk[4] + (small ? rk[1] : rk[0].toLowerCase()); x.font = '600 ' + (small ? 11 : 13) + 'px ' + ff; const rw = x.measureText(rt).width + (small ? 12 : 18), rx = Math.max(2, x0 + ww / 2 - rw / 2), ry = ny - 52;
+    x.fillStyle = rk[3][1]; x.strokeStyle = rk[3][0]; x.lineWidth = 1; x.beginPath(); x.roundRect(rx, ry, rw, 22, 11); x.fill(); x.stroke(); x.fillStyle = rk[3][0]; x.fillText(rt, rx + (small ? 6 : 9), ry + 15.5);
+    const hh = Math.min(w.n, w.soft / XP.layerH) * lh, bx = x0 + ww + 6; if (hh > 1) { x.strokeStyle = '#ff5a50'; x.lineWidth = 2; x.beginPath(); x.moveTo(bx - 3, ny); x.lineTo(bx + 2, ny); x.lineTo(bx + 2, ny + hh); x.lineTo(bx - 3, ny + hh); x.stroke();
+      x.fillStyle = '#eceef1'; x.font = '600 ' + (small ? 11 : 14) + 'px ' + ff; if (small) { x.save(); x.translate(bx + 13, ny + hh / 2); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText(f(w.soft) + ' мм', 0, 0); x.restore(); x.textAlign = 'left'; } else { x.fillText(f(w.soft) + ' мм', bx + 10, ny + hh / 2 + 1); x.font = '12px ' + ff; x.fillStyle = '#b4bac2'; x.fillText('не остыло', bx + 10, ny + hh / 2 + 16); } }
+    x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(w.own ? '--acc' : '--m' + w.s); x.fillRect(x0, base + 16, 10, 10); x.fillStyle = '#eceef1'; x.font = '600 13px ' + ff; x.fillText(f(w.s, w.s % 1 ? 1 : 0) + ' с' + (small ? '' : w.own ? ', ваша' : w.s === 80 ? ', как сейчас' : ''), x0 + 15, base + 26); x.font = '12px ' + ff; x.fillStyle = '#b4bac2'; x.fillText(small ? w.n + ' сл.' : 'слоёв ' + w.n + ', высота ' + f(w.n * XP.layerH / 10, w.n * XP.layerH < 10 ? 1 : 0) + ' см', x0, base + 44); if (small && (w.own || w.s === 80)) x.fillText(w.own ? 'ваша' : 'как сейчас', x0, base + 60);
   });
 }
 let anLast = 0;
+const anGo = d => { AN.time += d; AN.w.forEach(w => anStep(w, d)); };
 function anLoop(now) {
-  const d = Math.min(.05, (now - anLast) / 1000); anLast = now;
-  if (AN.on && AN.seen) { if (AN.w[2].n >= AN.NL && AN.w[2].t >= 55) { AN.hold += d; if (AN.hold > 5) anReset(); } else AN.w.forEach(w => anStep(w, d * AN.K)); anDraw(); }
   requestAnimationFrame(anLoop);
+  // в реальном времени таймер не отстаёт, даже если страницу прокрутили или вкладка была скрыта
+  if (AN.on && !AN.seen && AN.K === 1) return;
+  const d = Math.max(0, Math.min(AN.K === 1 ? 7200 : .05, (now - anLast) / 1000)); anLast = now;
+  if (AN.on && AN.seen) { if (AN.w[2].n >= AN.NL && AN.w[2].t >= 55) { AN.hold += d; if (AN.hold > 5) anReset(); } else anGo(d * AN.K); anDraw(); }
 }
+$('real').onclick = () => { const on = AN.K !== 1; AN.K = on ? 1 : 90; $('real').textContent = on ? 'Ускорить в 90 раз' : 'Реальная скорость'; $('real').setAttribute('aria-pressed', on); $('anK').textContent = on ? 'показ в реальном времени' : 'показ ускорен в 90 раз'; AN.on = true; anLast = performance.now(); anBtn(); };
 const anBtn = () => { $('play').textContent = AN.on ? 'Пауза' : 'Пуск'; };
-$('play').onclick = () => { AN.on = !AN.on; anBtn(); }; $('again').onclick = () => { anReset(); AN.on = true; anBtn(); anDraw(); };
+$('play').onclick = () => { AN.on = !AN.on; anLast = performance.now(); anBtn(); }; $('again').onclick = () => { anReset(); anLast = performance.now(); AN.on = true; anBtn(); anDraw(); };
 new IntersectionObserver(e => { AN.seen = e[0].isIntersecting; }).observe($('anim'));
 function tip(e, s) { const t = $('tip'); t.textContent = s; t.hidden = false; const w = t.offsetWidth; t.style.left = Math.max(6, Math.min(innerWidth - w - 6, e.clientX + 14)) + 'px'; t.style.top = (e.clientY + 16 + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 10 : e.clientY + 16) + 'px'; }
 document.addEventListener('pointermove', e => { const s = e.target.dataset && e.target.dataset.t; if (s) tip(e, s); else if (e.target.id !== 'hit') $('tip').hidden = true; });
@@ -388,6 +420,7 @@ for (const i of inps) { show(i);
   i.onblur = () => { if (i.classList.contains('err')) show(i); }; }
 $('reset').onclick = () => { for (const i of inps) clearTimeout(i.tm); Object.assign(XP, DEF); inps.forEach(show); render(); };
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; draw(); anDraw(); } });
+$('dG').ontoggle = () => { if ($('dG').open) draw(); };
 anBtn(); render(); requestAnimationFrame(anLoop);
 </script>
 </body>
