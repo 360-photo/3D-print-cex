@@ -57,6 +57,11 @@
   .own { margin-top:20px; border-color:rgba(111,177,255,.45); } .oin { display:grid; grid-template-columns:1fr auto auto; gap:20px; align-items:center; } .oin input[type=range] { accent-color:var(--acc); padding:0; min-height:32px; background:none; border:0; }
   .ores { display:grid; grid-template-columns:200px 1fr 1fr; gap:32px; margin-top:16px; align-items:center; } .say b { font-weight:600; } .say .sub { margin-top:4px; } .ores .big { margin-top:4px; } .ores .rk { margin-top:6px; }
   .opt { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); color:var(--t2); } .opt b { color:#7ee29b; } .opt button { flex:none; } .opt p { margin-top:6px; font-size:14px; max-width:76ch; } [hidden] { display:none !important; } .opt .lnk { min-height:0; padding:2px 4px; margin-left:6px; background:none; border:0; color:var(--acc); text-decoration:underline; text-underline-offset:3px; }
+  .seg { display:flex; flex-wrap:wrap; gap:8px; } .tabs { margin-top:16px; } .seg button[aria-selected=true], .seg button[aria-pressed=true] { border-color:var(--acc); color:var(--acc); background:rgba(111,177,255,.08); }
+  .mn { color:var(--t2); font-size:14px; margin-top:12px; } .mn.w { color:#ffc766; } .mf { margin-top:14px; } .md { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); } .md .sh { margin:0; } .md .cap { margin:0; } .md .flds { margin-top:12px; }
+  .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 24px; margin-top:10px; } .mg .big { font-size:34px; margin-top:0; white-space:nowrap; } .mg .sub { margin-top:2px; }
+  .tb { position:relative; height:12px; border-radius:6px; margin-top:34px; overflow:visible; display:flex; } .tb i { height:100%; } .tb i:first-child { border-radius:6px 0 0 6px; } .tb i:last-of-type { border-radius:0 6px 6px 0; } .tb u { position:absolute; top:-4px; width:2px; height:20px; margin-left:-1px; background:var(--t); } .tb span { position:absolute; bottom:20px; transform:translateX(-50%); font-size:13px; font-weight:600; white-space:nowrap; } .tb .l { transform:translateX(calc(-100% + 4px)); color:var(--t2); } .tb .r { transform:translateX(-4px); }
+  .lg { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:12px; font-size:13px; color:var(--t2); } .lg i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; } .ml { margin:16px 0 0; padding:14px 0 0 18px; border-top:1px solid var(--line); color:var(--t2); } .ml b { color:var(--t); }
   #tip { position:fixed; z-index:9; pointer-events:none; background:#0d0e10; border:1px solid #4a4f58; border-radius:8px; padding:6px 10px; font-size:13px; max-width:260px; }
   @media (max-width:760px) {
     .way { grid-template-columns:1fr; gap:8px; } .rules { grid-template-columns:1fr; gap:18px; }
@@ -67,6 +72,7 @@
     .oin, .ores { grid-template-columns:1fr; gap:10px; } .opt { flex-direction:column; align-items:flex-start; } .opt .lnk { margin-left:0; padding-left:0; }
     main { padding:18px 12px 32px; } h1 { font-size:21px; } .card { padding:14px 12px; }
     .modes { grid-template-columns:1fr; gap:10px; } .big { font-size:32px; margin-top:2px; }
+    .mg { grid-template-columns:1fr 1fr; gap:14px; } .mg .big { font-size:28px; } .seg button { padding:7px 10px; font-size:13px; }
     .two, .flds { grid-template-columns:1fr; } th, td { padding:7px 3px; font-size:13px; } th:first-child { width:37%; }
     label { grid-template-columns:1fr 84px 54px; } input { font-size:16px; }
   }
@@ -74,8 +80,15 @@
 </head>
 <body>
 <main>
-  <div class="hd"><h1>Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1><a class="go" href="../" title="Открыть виртуальный цех"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7.5 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Цех</a></div>
+  <div class="hd"><h1 id="h1">Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1><a class="go" href="../" title="Открыть виртуальный цех"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7.5 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Цех</a></div>
   <p class="lead" id="lead"></p>
+  <div class="seg tabs" role="tablist" aria-label="Раздел"><button role="tab" aria-selected="true" id="tA" aria-controls="pA">Скорость печати PETG</button><button role="tab" aria-selected="false" id="tB" aria-controls="pB">Подбор для материала</button></div>
+  <div id="pB" role="tabpanel" aria-labelledby="tB" hidden>
+    <section class="card gap"><h2>Материал</h2><p class="cap">Выберите материал или введите свои данные, результат обновится сразу</p><div class="seg" id="mP"></div><p class="mn" id="mN"></p><div class="flds mf" id="mF"></div><details class="md"><summary><span><h3 class="sh">Уточнить</h3><span class="cap">Уже заполнено, меняйте, только если знаете точнее</span></span><span class="tg"></span></summary><div class="flds" id="mF2"></div></details></section>
+    <section class="card own gap" id="mR" aria-live="polite"></section>
+    <section class="card txt gap" id="mH"></section>
+  </div>
+  <div id="pA" role="tabpanel" aria-labelledby="tA">
   <section class="card own gap">
     <h2>Проверьте свою скорость</h2><p class="cap">Введите время слоя или скорость для средней панели МФЗ</p>
     <div class="oin"><input type="range" id="oS" min="40" max="120" step="1" aria-label="Время слоя, секунд">
@@ -105,6 +118,7 @@
     <div class="flds" id="flds"></div></details>
   </section>
   <section class="card txt gap"><details><summary><span><h2>Что учтено в расчёте</h2><span class="cap">Допущения и границы расчёта</span></span><span class="tg"></span></summary><div id="about"></div></details></section>
+  </div>
 </main>
 <div id="tip" hidden></div>
 <script>
@@ -151,27 +165,30 @@ const sg = (v, d = 0) => (Math.round(v * 10 ** d) > 0 ? '+' : '') + f(v, d);
 
 // Остывание стенки в один проход: теплопроводность по высоте, бока и верх отдают тепло воздуху,
 // новый горячий слой ложится каждые dtLayer секунд; берётся состояние после 120 слоёв.
-function cool(dtLayer) {
-  const h = XP.layerH / 1000, per = Math.max(2, Math.round(h / 0.4e-3)), dz = h / per, w = XP.beadW / 1000;
-  const k = XP.kTh, rc = XP.rho * XP.cp, a = k / rc, air = XP.tAir, hTop = dtLayer >= 80 ? XP.hTop : XP.hTop2, side = 2 * XP.hSide / w / rc, nL = Math.max(20, Math.min(120, Math.ceil(14400 / dtLayer))); dtLayer = Math.min(dtLayer, 1800);
+function cool(dtLayer, P = XP) {
+  const h = P.layerH / 1000, per = Math.max(2, Math.round(h / 0.4e-3)), dz = h / per, w = P.beadW / 1000;
+  const k = P.kTh, rc = P.rho * P.cp, a = k / rc, air = P.tAir, hTop = dtLayer >= 80 ? P.hTop : P.hTop2, side = 2 * P.hSide / w / rc, nL = Math.max(20, Math.min(120, Math.ceil(14400 / dtLayer))); dtLayer = Math.min(dtLayer, 1800);
   const dt = Math.min(0.5, 0.4 * dz * dz / a);
+  // тепло кристаллизации (ПП) выделяется в 20 градусах над температурой затвердевания и замедляет остывание
+  const lat = P.lat ? P.cp / (P.cp + P.lat * 1000 / 20) : 1, t1 = P.tg + 20;
   let T = new Float64Array(nL * per + 2), Tn = new Float64Array(T.length), n = 0;
   for (let L = 0; L < nL; L++) {
-    for (let j = 0; j < per; j++) T[n++] = XP.tDep;
+    for (let j = 0; j < per; j++) T[n++] = P.tDep;
     const steps = Math.ceil(dtLayer / dt), d = dtLayer / steps;
     for (let s = 0; s < steps; s++) {
       for (let i = 0; i < n; i++) {
         const lo = i > 0 ? T[i - 1] : air + 15;
+        const e = lat < 1 && T[i] > P.tg && T[i] < t1 ? d * lat : d;
         Tn[i] = i === n - 1
-          ? T[i] + d * ((k * (lo - T[i]) / dz - hTop * (T[i] - air)) / (rc * dz / 2) - side * (T[i] - air))
-          : T[i] + d * (a * (T[i + 1] - 2 * T[i] + lo) / (dz * dz) - side * (T[i] - air));
+          ? T[i] + e * ((k * (lo - T[i]) / dz - hTop * (T[i] - air)) / (rc * dz / 2) - side * (T[i] - air))
+          : T[i] + e * (a * (T[i + 1] - 2 * T[i] + lo) / (dz * dz) - side * (T[i] - air));
       }
       [T, Tn] = [Tn, T];
     }
   }
   const prof = []; for (let i = n - 1; i >= 0; i--) prof.push(T[i]);
   // до самой глубокой горячей точки: под обдувом верх бывает холоднее, чем стенка внутри
-  let soft = 0; prof.forEach((t, i) => { if (t > XP.tg) soft = (i + 1) * dz; });
+  let soft = 0; prof.forEach((t, i) => { if (t > P.tg) soft = (i + 1) * dz; });
   return { prof, dz, soft: soft * 1000, all: soft > nL * h * .95, under: T[n - 1 - Math.floor(per / 2)] };
 }
 // во сколько раз дольше печатается средняя панель МФЗ, если крупные замедлить до предела робота и экструдера
@@ -383,6 +400,7 @@ function anRisk(w) {
   return a;
 }
 function anDraw() {
+  if (!$('anim').clientWidth) return; // открыта вторая вкладка
   const hs = AN.w.map(anRisk), ht = hs.map((a, i) => '<div><b style="color:' + a[3][0] + '"><span>' + f(AN.w[i].s, AN.w[i].s % 1 ? 1 : 0) + ' с' + (AN.w[i].own ? ', ваша' : '') + ': </span>' + a[0] + '</b><p>' + a[2] + '</p></div>').join('');
   if (ht !== AN.ht) { AN.ht = ht; $('anS').innerHTML = ht; }
   const tt = Math.floor(AN.time + 1e-6), p2 = v => String(v).padStart(2, '0'); $('anT').textContent = Math.floor(tt / 3600) + ':' + p2(Math.floor(tt / 60) % 60) + ':' + p2(tt % 60);
@@ -428,7 +446,80 @@ for (const i of inps) { show(i);
 $('reset').onclick = () => { for (const i of inps) clearTimeout(i.tm); Object.assign(XP, DEF); inps.forEach(show); render(); };
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; draw(); anDraw(); } });
 $('dG').ontoggle = () => { if ($('dG').open) draw(); };
-anBtn(); render(); requestAnimationFrame(anLoop);
+// --- подбор стартового режима для другого материала. Основной расчёт PETG отсюда не меняется
+// rho, kTh, cp, tDep, tg - как в расчёте PETG; lat - тепло кристаллизации, кДж/кг; tb - холоднее этого слой под соплом хуже сцепляется; ok - проверенное время слоя, с (0 - ещё не печатали)
+const PET = { rho:DEF.rho, kTh:DEF.kTh, cp:DEF.cp, tDep:DEF.tDep, tg:DEF.tg, lat:0, tb:80 };
+const MATS = {
+  petg: ['PETG старый', { ...PET, ok:80 }, 'Проверен в цехе при 80 с на слой. Свойства те же, что в расчёте скорости.', 0, 'Сопло около 240 °C. Перед печатью гранулы сушить: PETG набирает влагу.'],
+  pp: ['ПП+СВ30', { rho:1417, kTh:0.30, cp:1750, tDep:210, tg:115, lat:65, tb:95, ok:0 }, 'От поставщика только плотность и температура экструзии. Остальное - примерные справочные значения.', 1, 'По данным поставщика: экструзия 210-220 °C, сушка 1 ч при 80-85 °C. ПП сильнее садится при остывании, следите за отрывом от стола и короблением.'],
+  g1: ['PETG Г1', { ...PET, ok:0 }, 'Данных по PETG Г1 пока нет, подставлены свойства старого PETG. Замените их, когда придёт паспорт.', 1, 'Температуры экструзии и сушку взять из паспорта PETG Г1.'],
+  my: ['Свои данные', null, 'Измените то, что знаете. Для полипропилена сначала выберите «ПП+СВ30» и меняйте его числа.', 0, 'Температуры экструзии и сушку взять из паспорта материала.']
+};
+const MG = { layerH:DEF.layerH, beadW:DEF.beadW, path:DEF.path, hTop:DEF.hTop };
+let petSoft = 0, mk = 'pp', MX = { ...MATS.pp[1], ...MG };
+const MF = [
+  ['Главное', [
+    ['tDep','Температура пластика на выходе','°C','Примерно на 5 °C ниже температуры сопла',100,400],
+    ['tg','Держит форму ниже','°C','PETG: температура стеклования, около 80. ПП: температура кристаллизации, около 110-125',40,300],
+    ['beadW','Ширина слоя','мм','Панели МФЗ: 8 мм',2,40],
+    ['layerH','Высота слоя','мм','Панели МФЗ: 3 мм',0.8,10],
+    ['path','Длина пути одного слоя','м','Средняя панель МФЗ: 3,33 м',0.1,100],
+    ['hTop','Обдув верха','Вт/м²К','Сейчас в цехе примерно 30. Втрое сильнее - 90',1,300]]],
+  ['Уточнить', [
+    ['lat','Тепло кристаллизации','кДж/кг','PETG - 0. ПП с 30 % стекловолокна - примерно 60-70',0,300],
+    ['tb','Слой под соплом не холоднее','°C','Холоднее этого новый слой хуже сцепляется с нижним. Это допущение, проверяется пробой на разрыв',20,300],
+    ['rho','Плотность','кг/м³','Из паспорта. 1,4 г/см³ = 1400 кг/м³',500,3000],
+    ['kTh','Теплопроводность','Вт/мК','Пластик со стекловолокном: примерно 0,25-0,35',0.05,2],
+    ['cp','Теплоёмкость','Дж/кгК','PETG около 1500, ПП со стекловолокном около 1750',500,4000],
+    ['ok','Стенка держалась при слое','с','Заполните после пробной печати, расчёт станет точнее. 0 - ещё не печатали',0,1000]]]
+];
+function matCalc() {
+  const P = { ...DEF, ...MX, hTop2: MX.hTop }, C = {}, at = t => C[t] || (C[t] = cool(t, P)), M0 = 30, M1 = 600;
+  // сколько миллиметров может не остыть: как у PETG при 80 с, с поправкой на ширину (устойчивость мягкой стенки ~ ширина^(2/3)), или по своей пробной печати
+  const base = MX.ok ? at(MX.ok).soft : (petSoft = petSoft || cool(80, DEF).soft) * (MX.beadW / DEF.beadW) ** (2 / 3);
+  const first = g => { let lo = M0 - 1, hi = 60; while (!g(hi)) { if (hi >= M1) return 0; lo = hi; hi = Math.min(M1, hi * 2); } while (hi - lo > 1) { const m = (lo + hi) >> 1; g(m) ? hi = m : lo = m; } return hi; };
+  const depth = k => first(t => Math.max(at(t).soft, P.layerH) <= Math.max(base * k, P.layerH) + 1e-6);
+  const mass = P.beadW * P.layerH * P.rho / 1e6 * DEF.dens * DEF.feed / (DEF.rho / 1000); // кг на метр пути, поправка подачи как у PETG
+  const kg = t => P.path * mass * 3600 / t, eq = Math.ceil(Math.max(P.path * 1000 / DEF.vMax, kg(1) / DEF.extMax) - 1e-6);
+  const cold = first(t => at(t).under < P.tb), max = cold ? cold - 1 : M1, d0 = MX.ok || Math.ceil(depth(1) / 5) * 5, dm = depth(1 + DEF.risk / 100);
+  return { P, at, base, eq, max, start: d0 && Math.max(d0, Math.ceil(eq / 5) * 5), min: dm && Math.max(dm, eq), byEq: eq >= dm, v: t => P.path * 1000 / t, kg };
+}
+function matRender() {
+  const [name, , note, warn, ref] = MATS[mk], m = matCalc(), P = m.P;
+  $('mP').innerHTML = Object.entries(MATS).map(([k, a]) => '<button data-m="' + k + '" aria-pressed="' + (k === mk) + '">' + a[0] + '</button>').join('');
+  $('mN').textContent = note; $('mN').className = 'mn' + (warn ? ' w' : '');
+  const bad = P.tg >= P.tDep ? 'Пластик на выходе холоднее температуры, при которой он держит форму. Проверьте эти два числа.' : !m.start || !m.min ? 'При таких данных стенка не успевает остыть даже при слое 10 минут. Нужен более сильный обдув или другой материал.' : '';
+  if (bad) { $('mR').innerHTML = '<h2>Режим не подобран</h2><p class="lead">' + bad + '</p>'; $('mH').innerHTML = ''; return; }
+  const t = m.start, narrow = m.max < t, cell = (v, u, n) => '<div><div class="big">' + v + '<small>' + u + '</small></div><div class="sub">' + n + '</div></div>';
+  const A = Math.max(0, Math.min(m.min, t) - 30), B = Math.min(600, Math.max(t, Math.min(m.max, t * 2.5)) + 25), X = v => Math.max(0, Math.min(100, (v - A) / (B - A) * 100)), g0 = Math.min(m.min, t), g1 = Math.max(t, Math.min(m.max, B)), bar = (a, b, c) => b > a ? '<i style="width:' + (X(b) - X(a)) + '%;background:' + c + '"></i>' : '';
+  const end = narrow ? t : g1, lab = (v, s, c = '') => '<u style="left:' + X(v) + '%"></u><span class="' + c + '" style="left:' + X(v) + '%">' + s + '</span>';
+  $('mR').innerHTML = '<h2>Начните пробную печать с этих настроек</h2><p class="cap">' + name + ', слой ' + f(P.beadW, P.beadW % 1 ? 1 : 0) + ' x ' + f(P.layerH, P.layerH % 1 ? 1 : 0) + ' мм, путь слоя ' + f(P.path, 2) + ' м</p><div class="mg">' +
+    cell(f(t), 'с', 'время слоя') + cell(f(m.v(t), 1), 'мм/с', 'скорость') + cell(f(m.kg(t), 1), 'кг/ч', 'расход, предел ' + f(DEF.extMax, 1)) + cell(f(m.at(t).under), '°C', 'слой под соплом, проверить пирометром') + '</div>' +
+    '<div class="tb" role="img" aria-label="Время слоя: быстрее ' + g0 + ' с риск, старт ' + t + ' с">' + bar(A, g0, 'var(--m55)') + bar(g0, end, 'var(--m80)') + bar(end, B, 'var(--m60)') + (g0 < t ? lab(g0, g0 + ' с', 'l') : '') + lab(t, 'старт ' + t + ' с', 'r') + (!narrow && m.max < B ? lab(m.max, m.max + ' с') : '') + '</div>' +
+    '<div class="lg"><span><i style="background:var(--m55)"></i>' + (m.byEq ? 'не хватит робота или экструдера' : 'не успевает остыть') + '</span><span><i style="background:var(--m80)"></i>рабочая зона</span><span><i style="background:var(--m60)"></i>слой остыл, хуже сцепление</span></div>' +
+    '<ul class="ml">' + (m.min < t ? '<li><b>Если стенка ровная, ускоряйте</b> по 3-5 с до ' + m.min + ' с: это ' + f(m.v(m.min), 1) + ' мм/с и ' + f(m.kg(m.min), 1) + ' кг/ч.' + (m.byEq ? ' Дальше не хватит робота или экструдера.' : '') + '</li>' : '<li><b>Ускорять дальше нельзя:</b> не хватит робота или экструдера.</li>') +
+    (narrow ? '<li><b>Слой может плохо сцепиться:</b> к этому времени он остывает ниже ' + f(P.tb) + ' °C. Проверьте образец на разрыв.</li>' : m.max < 600 ? '<li><b>Не медленнее ' + m.max + ' с:</b> слой под соплом остынет ниже ' + f(P.tb) + ' °C и хуже сцепится.</li>' : '') +
+    '<li>' + ref + '</li></ul>';
+  $('mH').innerHTML = '<details' + ($('mH').querySelector('details')?.open ? ' open' : '') + '><summary><span><h2>Как посчитано и чего здесь нет</h2><span class="cap">Это старт для пробной печати, а не готовый режим</span></span><span class="tg"></span></summary>' +
+    '<p>' + (MX.ok ? 'За основу взята проверенная печать: при слое ' + f(MX.ok) + ' с не остывают верхние ' + f(m.base) + ' мм, и стенка держится.' : 'Для нового материала проверенного режима ещё нет. Поэтому принято, что стенка держится, если не остыло не больше, чем у старого PETG при 80 с: верхние ' + f(m.base) + ' мм.') + ' Ускорять можно, пока это число не вырастет на ' + DEF.risk + ' %. Порог - допущение.</p>' +
+    '<p>Когда пробная стенка получится ровной, впишите её время слоя в разделе «Уточнить», поле «Стенка держалась при слое», и расчёт будет опираться на неё.</p><p><b>Не считается:</b> температуры зон экструдера, обороты шнека, усадка, коробление и прочность сцепления. Их дают поставщик и пробная печать.</p></details>';
+}
+MF.forEach(([, a], n) => { $(n ? 'mF2' : 'mF').innerHTML = a.map(([k, n, u, t]) => '<label title="' + t + '"><span>' + n + '</span><input data-mk="' + k + '" inputmode="decimal" autocomplete="off"><em>' + u + '</em></label>').join(''); });
+const mIn = [...document.querySelectorAll('input[data-mk]')], mLim = Object.fromEntries(MF.flatMap(g => g[1]).map(a => [a[0], a]));
+const mShow = i => { const k = i.dataset.mk; i.value = k === 'ok' && !MX.ok ? '' : String(MX[k]).replace('.', ','); i.classList.remove('err'); i.title = ''; i.placeholder = k === 'ok' ? 'нет' : ''; };
+for (const i of mIn) { mShow(i);
+  i.oninput = () => { clearTimeout(i.tm); i.tm = setTimeout(() => { const k = i.dataset.mk, [, , , , a, b] = mLim[k], z = i.value.trim().replace(',', '.'), v = z === '' ? (k === 'ok' ? 0 : NaN) : Number(z), ok = v >= a && v <= b && !(k === 'ok' && v > 0 && v < 10);
+    i.classList.toggle('err', !ok); i.title = ok ? '' : 'Введите число от ' + f(k === 'ok' ? 10 : a, a % 1 ? 2 : 0) + ' до ' + f(b); if (ok && MX[k] !== v) { MX[k] = v; if (k in PET) mk = 'my'; matRender(); } }, 350); };
+  i.onblur = () => { if (i.classList.contains('err')) mShow(i); }; }
+$('mP').onclick = e => { const k = e.target.dataset.m; if (!k) return; for (const i of mIn) clearTimeout(i.tm); mk = k; if (MATS[k][1]) MX = { ...MX, ...MATS[k][1] }; mIn.forEach(mShow); matRender(); $('mP').querySelector('[data-m=' + k + ']').focus(); };
+const H1 = $('h1').textContent;
+function tab(b) {
+  $('pA').hidden = b; $('pB').hidden = !b; $('tA').setAttribute('aria-selected', !b); $('tB').setAttribute('aria-selected', b);
+  $('h1').textContent = b ? 'Подбор настроек печати для материала' : H1; $('lead').hidden = b;
+  if (b) matRender(); else { draw(); anDraw(); }
+}
+$('tA').onclick = () => { history.replaceState(null, '', location.pathname + location.search); tab(false); }; $('tB').onclick = () => { history.replaceState(null, '', '#material'); tab(true); };
+anBtn(); render(); if (location.hash === '#material') tab(true); requestAnimationFrame(anLoop);
 </script>
 </body>
 </html>
