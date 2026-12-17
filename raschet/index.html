@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16181c">
+<title>Расчёт выработки: слой 80 / 60 / 55 с</title>
+<style>
+  :root { --bg:#16181c; --card:#1f2227; --line:rgba(255,255,255,.10); --t:#eceef1; --t2:#b4bac2; --t3:#949ba5; --m80:#34c759; --m60:#ffb020; --m55:#ff5a50; --acc:#6fb1ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--t); font:15px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color-scheme:dark; }
+  main { max-width:1080px; margin:0 auto; padding:28px 20px 40px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 6px; text-wrap:balance; }
+  h2 { font-size:17px; margin:0 0 4px; }
+  p { margin:0; } .lead { color:var(--t2); max-width:70ch; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 14px; }
+  .mode .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .mode .nm { font-weight:600; display:flex; align-items:center; gap:8px; } .mode .nm i { width:12px; height:12px; border-radius:4px; }
+  .big { font-size:40px; font-weight:700; line-height:1.15; margin-top:8px; } .big small { font-size:15px; font-weight:400; color:var(--t2); margin-left:6px; }
+  .sub { color:var(--t2); font-size:14px; }
+  .vd { padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid; white-space:nowrap; }
+  .vd.ok { color:#7ee29b; background:rgba(52,199,89,.14); } .vd.risk { color:#ffc766; background:rgba(255,176,32,.13); } .vd.bad { color:#ff9d96; background:rgba(255,69,58,.14); }
+  .nt { color:#ff9d96; font-size:13px; margin-top:4px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; } .gap { margin:14px 0; }
+  .cap { color:var(--t3); font-size:13px; margin-bottom:10px; }
+  svg { display:block; width:100%; overflow:visible; } svg text { font-family:inherit; font-size:12px; fill:var(--t2); } svg .w { fill:var(--t); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-top:8px; }
+  th, td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:right; } th:first-child { text-align:left; font-weight:400; color:var(--t2); }
+  tr:last-child > * { border-bottom:0; } tr.k > * { font-weight:700; color:var(--t); }
+  .txt p + p { margin-top:8px; } .txt { color:var(--t2); } .txt h2, .txt b { color:var(--t); } .txt ul { margin:6px 0 0; padding-left:20px; }
+  .ih { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  button { font:inherit; font-size:14px; color:var(--t); background:#2c3036; border:1px solid #4a4f58; border-radius:9px; padding:7px 14px; min-height:38px; cursor:pointer; } button:hover { background:#383d45; }
+  .flds { display:grid; grid-template-columns:1fr 1fr; gap:6px 32px; } .gt { font-weight:600; margin:16px 0 6px; grid-column:1/-1; }
+  label { display:grid; grid-template-columns:1fr 92px 58px; gap:10px; align-items:center; color:var(--t2); font-size:14px; }
+  label em { font-style:normal; color:var(--t3); font-size:13px; }
+  input { width:100%; min-height:36px; font:inherit; text-align:right; color:var(--t); background:#15171a; border:1px solid #4a4f58; border-radius:8px; padding:4px 9px; } input.err { border-color:#ff5a50; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  #tip { position:fixed; z-index:9; pointer-events:none; background:#0d0e10; border:1px solid #4a4f58; border-radius:8px; padding:6px 10px; font-size:13px; max-width:260px; }
+  @media (max-width:760px) {
+    main { padding:18px 12px 32px; } h1 { font-size:21px; } .card { padding:14px 12px; }
+    .modes { grid-template-columns:1fr; gap:10px; } .big { font-size:32px; margin-top:2px; }
+    .two, .flds { grid-template-columns:1fr; } th, td { padding:7px 3px; font-size:13px; } th:first-child { width:37%; }
+    label { grid-template-columns:1fr 84px 54px; } input { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1>
+  <p class="lead" id="lead"></p>
+  <section class="modes" id="modes" aria-live="polite"></section>
+  <section class="card txt gap" id="concl"></section>
+  <section class="two">
+    <div class="card"><h2>Выработка, м² в сутки</h2><p class="cap">Бледный столбик - только арифметика, яркий - с обслуживанием между панелями</p><div id="bars"></div></div>
+    <div class="card"><h2>Температура стенки сверху вниз</h2><p class="cap">В момент, когда ложится новый слой. Точка - где пластик снова твёрдый</p><div id="prof"></div></div>
+  </section>
+  <section class="card gap"><h2>Верх стенки в разрезе</h2><p class="cap" id="stripCap"></p><div id="strip"></div></section>
+  <section class="card gap"><h2>Все показатели</h2><div id="tbl"></div></section>
+  <section class="card txt gap" id="check"></section>
+  <section class="card gap">
+    <div class="ih"><div><h2>Исходные данные</h2><p class="cap">Измените любое число, расчёт обновится сразу</p></div><button id="reset" title="Вернуть все числа, с которыми страница открылась">Вернуть исходные</button></div>
+    <div class="flds" id="flds"></div>
+  </section>
+  <section class="card txt" id="about"></section>
+</main>
+<div id="tip" hidden></div>
+<script>
+const MODES = [80, 60, 55], COL = { 80:'var(--m80)', 60:'var(--m60)', 55:'var(--m55)' };
+const DEF = { q0:90, area:2.5, hPanel:1650, layerH:3.2, beadW:8, path:3.7, service:1.5, extMax:10, dens:1.163, vMax:80,
+  tDep:235, tg:80, tAir:25, hSide:12, hTop:30, kTh:0.30, rho:1400, cp:1500, risk:15, bad:30 };
+const XP = { ...DEF };
+// ключ, название, единица, пояснение, минимум, максимум
+const FIELDS = [
+  ['Цех', [
+    ['q0','Выработка сейчас, при 80 с','м²/сут','Сколько квадратных метров панелей цех делает в сутки сейчас',1,5000],
+    ['area','Площадь одной панели','м²','Средняя площадь панели',0.05,50],
+    ['hPanel','Высота панели','мм','Высота печати: число слоёв = высота / высота слоя',100,10000],
+    ['layerH','Высота слоя','мм','В коде цеха 3,1-3,4 мм',0.8,10],
+    ['beadW','Ширина валика','мм','Обычный валик 8 мм',2,40],
+    ['path','Длина пути одного слоя','м','Сколько проходит сопло за один слой',0.1,100],
+    ['service','Обслуживание между панелями','ч','Снять панель, очистить стол, загрузить код, разогрев, старт',0,48]]],
+  ['Оборудование', [
+    ['vMax','Предел скорости печати','мм/с','Максимум в профиле PETG-GF',1,1000],
+    ['extMax','Производительность экструдера','кг/ч','До 10 кг/ч по паспорту',0.1,500],
+    ['dens','Плотность по подаче','кг/л','Подобрана по весу готовых панелей',0.3,5]]],
+  ['Остывание', [
+    ['tDep','Температура укладки','°C','Валик на выходе чуть холоднее сопла (240 °C)',100,400],
+    ['tg','Размягчение PETG','°C','Выше этой температуры пластик мягкий',40,200],
+    ['tAir','Воздух в цехе','°C','Температура воздуха возле панели',1,39],
+    ['hSide','Теплоотдача боков стенки','Вт/м²К','Спокойный воздух: примерно 10-15',1,300],
+    ['hTop','Теплоотдача верха (обдув)','Вт/м²К','Слабый обдув: 20-40. Чем сильнее обдув, тем больше число',1,300],
+    ['kTh','Теплопроводность','Вт/мК','PETG-GF: примерно 0,25-0,35',0.05,1],
+    ['rho','Плотность материала','кг/м³','PETG-GF: примерно 1350-1500',500,3000],
+    ['cp','Теплоёмкость','Дж/кгК','PETG: от 1200 (холодный) до 1800 (расплав)',500,4000]]],
+  ['Границы оценки', [
+    ['risk','Риск брака: мягкая зона глубже на','%','На сколько глубже, чем при 80 с. Это допущение',1,500],
+    ['bad','Брак вероятен: глубже на','%','На сколько глубже, чем при 80 с. Это допущение',1,500]]]
+];
+const $ = id => document.getElementById(id);
+const f = (v, d = 0) => { const s = (+v).toLocaleString('ru-RU', { minimumFractionDigits:d, maximumFractionDigits:d }); return s === '-0' ? '0' : s; };
+const sg = (v, d = 0) => (Math.round(v * 10 ** d) > 0 ? '+' : '') + f(v, d);
+
+// Остывание стенки в один валик: теплопроводность по высоте, бока и верх отдают тепло воздуху,
+// новый горячий слой ложится каждые dtLayer секунд; берётся состояние после 120 слоёв.
+function cool(dtLayer) {
+  const h = XP.layerH / 1000, per = Math.max(2, Math.round(h / 0.4e-3)), dz = h / per, w = XP.beadW / 1000;
+  const k = XP.kTh, rc = XP.rho * XP.cp, a = k / rc, air = XP.tAir, side = 2 * XP.hSide / w / rc, nL = 120;
+  const dt = Math.min(0.5, 0.4 * dz * dz / a);
+  let T = new Float64Array(nL * per + 2), Tn = new Float64Array(T.length), n = 0;
+  for (let L = 0; L < nL; L++) {
+    for (let j = 0; j < per; j++) T[n++] = XP.tDep;
+    const steps = Math.ceil(dtLayer / dt), d = dtLayer / steps;
+    for (let s = 0; s < steps; s++) {
+      for (let i = 0; i < n; i++) {
+        const lo = i > 0 ? T[i - 1] : air + 15;
+        Tn[i] = i === n - 1
+          ? T[i] + d * ((k * (lo - T[i]) / dz - XP.hTop * (T[i] - air)) / (rc * dz / 2) - side * (T[i] - air))
+          : T[i] + d * (a * (T[i + 1] - 2 * T[i] + lo) / (dz * dz) - side * (T[i] - air));
+      }
+      [T, Tn] = [Tn, T];
+    }
+  }
+  const prof = []; for (let i = n - 1; i >= 0; i--) prof.push(T[i]);
+  let soft = 0; for (const t of prof) { if (t > XP.tg) soft += dz; else break; }
+  return { prof, dz, soft: soft * 1000, under: T[n - 1 - Math.floor(per / 2)] };
+}
+function calc() {
+  const layers = XP.hPanel / XP.layerH, cyc = s => layers * s / 3600 + XP.service, nEff = XP.q0 * cyc(80) / (XP.area * 24);
+  const res = MODES.map(s => { const cm = cool(s), v = XP.path * 1000 / s;
+    return { s, cm, v, kg: XP.beadW * XP.layerH * v * 3600 / 1e6 * XP.dens, print: layers * s / 3600, cycle: cyc(s), q: nEff * 24 * XP.area / cyc(s), qi: XP.q0 * 80 / s }; });
+  const b = res[0];
+  for (const r of res) {
+    r.d = b.cm.soft > 0 ? (r.cm.soft / b.cm.soft - 1) * 100 : 0; r.notes = [];
+    if (r.v > XP.vMax) r.notes.push('скорость ' + f(r.v) + ' мм/с выше предела ' + f(XP.vMax));
+    if (r.kg > XP.extMax) r.notes.push('экструдер не даст ' + f(r.kg, 1) + ' кг/ч');
+    r.v1 = r.notes.length ? 'bad' : r.s === 80 ? 'ok' : r.d > XP.bad ? 'bad' : r.d > XP.risk ? 'risk' : 'ok';
+    r.vt = r.notes.length ? 'не потянет' : { ok:'норма', risk:'риск брака', bad:'брак вероятен' }[r.v1];
+  }
+  return { res, layers, nEff };
+}
+let R;
+function render() {
+  R = calc(); const r = R.res, [b, m60, m55] = r, sl = x => f(x.cm.soft / XP.layerH);
+  $('lead').innerHTML = 'Цех делает ' + f(XP.q0) + ' м² панелей в сутки. Здесь посчитано, сколько получится, если печатать PETG быстрее, и успеет ли слой остыть.';
+  $('modes').innerHTML = r.map(x => '<div class="card mode"><div class="top"><span class="nm"><i style="background:' + COL[x.s] + '"></i>' + x.s + ' с на слой</span><span class="vd ' + x.v1 + '">' + x.vt + '</span></div>' +
+    '<div class="big">' + f(x.q) + '<small>м² в сутки</small></div><div class="sub">Мягкая зона стенки ' + f(x.cm.soft) + ' мм' + (x.s === 80 ? ', как сейчас' : ' (' + sg(x.d) + ' %)') + '</div>' +
+    x.notes.map(n => '<div class="nt">' + n + '</div>').join('') + '</div>').join('');
+  const fine = m60.v1 === 'ok' && m55.v1 === 'ok', lim = m60.notes.length || m55.notes.length;
+  $('concl').innerHTML = '<h2>Вывод</h2><p>' + (fine ? '<b>При этих данных расчёт не показывает риска брака.</b> Это нужно подтвердить пробной печатью.' :
+      lim ? '<b>При этих данных не хватает оборудования:</b> скорость или расход выше предела, подробности в карточках.' :
+      '<b>Выработка растёт, но стенка не успевает остывать.</b> Чем глубже мягкая зона, тем сильнее стенка оседает под соплом: слои сминаются, появляется волна.') + '</p>' +
+    '<p>Если считать только время слоя, получится ' + f(m60.qi) + ' м² при 60 с и ' + f(m55.qi) + ' м² при 55 с. Обслуживание между панелями (' + f(XP.service, 1) + ' ч) от скорости печати не зависит, поэтому выходит ' + f(m60.q) + ' и ' + f(m55.q) + ' м², и только если нет брака.</p>' +
+    (fine ? '' : '<p>Выработку без потери качества может поднять более сильный обдув или печать двух панелей по очереди одним роботом.</p>');
+  const row = (n, g, c) => '<tr' + (c ? ' class="k"' : '') + '><th scope="row">' + n + '</th>' + r.map(x => '<td>' + g(x) + '</td>').join('') + '</tr>';
+  $('tbl').innerHTML = '<table><tr><th></th>' + r.map(x => '<th scope="col">' + x.s + ' с</th>').join('') + '</tr>' +
+    row('Выработка с обслуживанием', x => f(x.q) + ' м²', 1) + row('Выработка, только арифметика', x => f(x.qi) + ' м²') +
+    row('Печать одной панели', x => f(x.print, 1) + ' ч') + row('Печать и обслуживание', x => f(x.cycle, 1) + ' ч') +
+    row('Скорость печати', x => f(x.v) + ' мм/с') + row('Расход экструдера', x => f(x.kg, 1) + ' кг/ч') + row('Загрузка экструдера', x => f(x.kg / XP.extMax * 100) + ' %') +
+    row('Слой под соплом', x => f(x.cm.under) + ' °C') + row('Мягкая зона', x => f(x.cm.soft) + ' мм') + row('Мягких слоёв', sl) +
+    row('Мягкая зона глубже, чем при 80 с', x => x.s === 80 ? '-' : sg(x.d) + ' %') + '</table>';
+  $('check').innerHTML = '<h2>Как проверить в цехе</h2><p>Напечатать одну и ту же панель на трёх роботах со слоем 80, 60 и 55 с и сравнить:</p><ul>' +
+    '<li>температуру слоя под соплом пирометром (по расчёту ' + r.map(x => f(x.cm.under)).join(', ') + ' °C);</li><li>высоту готовой панели с проектной;</li><li>отклонение стенки от плоскости линейкой 1 м;</li><li>волну, сминание слоёв и массу.</li></ul>';
+  $('about').innerHTML = '<h2>Что учтено в расчёте</h2><p>Это оценка, а не измерение. Стенка считается в один валик; перегрев в углах и разгон робота на изломах не учтены, в жизни результат может быть хуже.</p>' +
+    '<p>Слой 80 с принят за рабочий режим. Границы «риск брака» (+' + f(XP.risk) + ' %) и «брак вероятен» (+' + f(XP.bad) + ' %) - допущения, в цехе они не проверены.</p>' +
+    '<p>Число роботов выведено из сегодняшней выработки: примерно ' + f(R.nEff, 1) + ' робота печатают круглосуточно.</p>';
+  draw();
+}
+const tx = (x, y, s, o = '') => '<text x="' + x + '" y="' + y + '" ' + o + '>' + s + '</text>';
+const svg = (el, W, H, s) => { el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + s + '</svg>'; };
+const ln = (a, b, c, d, o) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" ' + o + '/>', GR = 'stroke="rgba(255,255,255,.09)"';
+const step = m => { const p = 10 ** Math.floor(Math.log10(m / 4)), q = m / 4 / p; return p * (q > 5 ? 10 : q > 2 ? 5 : q > 1 ? 2 : 1); };
+function heat(t) {
+  if (t <= XP.tg) return '#d9d5bf';
+  const st = [[255,214,70],[255,128,20],[205,30,30]], u = Math.min(1, (t - XP.tg) / Math.max(1, XP.tDep - XP.tg)) * 2, i = Math.min(1, Math.floor(u));
+  return 'rgb(' + st[i].map((v, j) => Math.round(v + (st[i + 1][j] - v) * (u - i))).join(',') + ')';
+}
+function draw() {
+  const r = R.res;
+  { // выработка
+    const el = $('bars'), W = el.clientWidth, H = 250, L = 34, T = 18, B = 26, mx = Math.max(...r.flatMap(x => [x.q, x.qi])) * 1.08, st = step(mx), Y = v => T + (1 - v / mx) * (H - T - B), gw = (W - L) / 3, bw = Math.min(42, gw / 2.6);
+    let s = ''; for (let v = 0; v <= mx; v += st) s += ln(L, Y(v), W, Y(v), GR) + tx(L - 8, Y(v) + 4, f(v), 'text-anchor="end"');
+    const bar = (x, v, o) => { const y = Y(v), h = Y(0) - y, q = Math.min(4, h); return '<path d="M' + x + ' ' + Y(0) + 'v' + (q - h) + 'q0 ' + -q + ' ' + q + ' ' + -q + 'h' + (bw - 2 * q) + 'q' + q + ' 0 ' + q + ' ' + q + 'v' + (h - q) + 'z" ' + o + '/>'; };
+    r.forEach((x, i) => { const c = L + gw * (i + .5);
+      s += bar(c - bw - 1, x.qi, 'fill="' + COL[x.s] + '" opacity=".28"') + bar(c + 1, x.q, 'fill="' + COL[x.s] + '"') + tx(c - 1 - bw / 2, Y(x.qi) - 6, f(x.qi), 'text-anchor="middle"') + tx(c + 1 + bw / 2, Y(x.q) - 6, f(x.q), 'text-anchor="middle" class="w"') + tx(c, H - 6, x.s + ' с', 'text-anchor="middle"') +
+        '<rect x="' + (c - gw / 2) + '" y="0" width="' + gw + '" height="' + H + '" fill="transparent" data-t="' + x.s + ' с на слой: арифметика ' + f(x.qi) + ' м², с обслуживанием ' + f(x.q) + ' м²"/>'; });
+    svg(el, W, H, s);
+  }
+  { // профиль температуры
+    const el = $('prof'), W = el.clientWidth, H = 250, L = 34, T = 26, B = 26, Rt = 6, md = Math.max(40, Math.ceil(Math.max(...r.map(x => x.cm.soft)) * 1.7 / 20) * 20), t0 = Math.floor(XP.tAir / 20) * 20, t1 = Math.ceil(Math.max(XP.tg + 10, ...r.flatMap(x => x.cm.prof.slice(0, 60))) / 20) * 20;
+    const X = t => L + (t - t0) / (t1 - t0) * (W - L - Rt), Y = d => T + d / md * (H - T - B), sd = step(md), ss = (t1 - t0) * 45 / (W - L) > 20 ? 40 : 20; let s = '';
+    s += '<rect x="' + X(XP.tg) + '" y="' + T + '" width="' + (X(t1) - X(XP.tg)) + '" height="' + (H - T - B) + '" fill="rgba(255,90,80,.08)"/>';
+    for (let t = t0; t <= t1; t += ss) s += ln(X(t), T, X(t), H - B, GR) + tx(X(t), H - 8, t + (t + ss > t1 ? '°' : ''), 'text-anchor="' + (X(t) > W - 20 ? 'end' : 'middle') + '"');
+    for (let d = 0; d <= md; d += sd) s += ln(L, Y(d), W - Rt, Y(d), GR) + tx(L - 8, Y(d) + 4, f(d), 'text-anchor="end"');
+    s += tx(0, 13, 'мм от верха, °C') + ln(X(XP.tg), T, X(XP.tg), H - B, 'stroke="#ff9d96" stroke-dasharray="4 3"') + tx(X(XP.tg) + 6, H - B - 8, 'мягкий пластик');
+    for (const x of r) { let p = ''; x.cm.prof.forEach((t, i) => { const d = i * x.cm.dz * 1000; if (d <= md) p += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(d).toFixed(1); });
+      s += '<path d="' + p + '" fill="none" stroke="' + COL[x.s] + '" stroke-width="2"/>'; if (x.cm.soft <= md) s += '<circle cx="' + X(XP.tg) + '" cy="' + Y(x.cm.soft) + '" r="4.5" fill="' + COL[x.s] + '" stroke="var(--card)" stroke-width="2"/>'; }
+    r.forEach((x, i) => { const a = W - 168 + i * 58; s += '<rect x="' + a + '" y="7" width="12" height="4" rx="2" fill="' + COL[x.s] + '"/>' + tx(a + 17, 13, x.s + ' с'); });
+    s += '<rect id="hit" x="' + L + '" y="' + T + '" width="' + (W - L) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    svg(el, W, H, s);
+    el.querySelector('#hit').onpointermove = e => { const bx = el.getBoundingClientRect(), d = Math.max(0, (e.clientY - bx.top - T) / (H - T - B) * md);
+      tip(e, f(d) + ' мм от верха: ' + r.map(x => x.s + ' с - ' + f(x.cm.prof[Math.min(x.cm.prof.length - 1, Math.round(d / 1000 / x.cm.dz))]) + ' °C').join(', ')); };
+  }
+  { // разрез
+    const el = $('strip'), W = el.clientWidth, n = 18, T = 26, lh = 13, H = T + n * lh + 4, gw = W / 3, cw = Math.min(220, gw - 16); let s = '';
+    $('stripCap').textContent = 'Каждая полоска - слой в момент, когда сверху ложится новый. Цветные слои ещё мягкие (горячее ' + f(XP.tg) + ' °C), ниже красной линии стенка твёрдая';
+    r.forEach((x, c) => { const a = gw * c + (gw - cw) / 2, per = XP.layerH / 1000 / x.cm.dz, ns = x.cm.soft / XP.layerH;
+      s += tx(a, 14, '<tspan class="w">' + x.s + ' с</tspan>' + (W < 520 ? ': ' + f(ns) + ' сл.' : ': мягких слоёв ' + f(ns)));
+      for (let i = 0; i < n; i++) { const t = x.cm.prof[Math.min(x.cm.prof.length - 1, Math.floor((i + .5) * per))], y = T + i * lh;
+        s += '<rect x="' + a + '" y="' + (y + 1) + '" width="' + cw + '" height="' + (lh - 2) + '" rx="4" fill="' + heat(t) + '" data-t="' + x.s + ' с, слой ' + (i + 1) + ' сверху: ' + f(t) + ' °C"/>';
+        if (i % 3 === 0) s += tx(a + cw / 2, y + 10.5, f(t) + ' °C', 'text-anchor="middle" style="fill:#1a1206;font-size:11px;font-weight:600;pointer-events:none"'); }
+      if (ns <= n) s += ln(a - 5, T + Math.round(ns) * lh, a + cw + 5, T + Math.round(ns) * lh, 'stroke="#ff5a50" stroke-width="2" stroke-dasharray="5 3"'); });
+    svg(el, W, H, s);
+  }
+}
+function tip(e, s) { const t = $('tip'); t.textContent = s; t.hidden = false; const w = t.offsetWidth; t.style.left = Math.max(6, Math.min(innerWidth - w - 6, e.clientX + 14)) + 'px'; t.style.top = (e.clientY + 16 + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 10 : e.clientY + 16) + 'px'; }
+document.addEventListener('pointermove', e => { const s = e.target.dataset && e.target.dataset.t; if (s) tip(e, s); else if (e.target.id !== 'hit') $('tip').hidden = true; });
+addEventListener('scroll', () => { $('tip').hidden = true; }, { passive:true });
+$('flds').innerHTML = FIELDS.map(([g, a]) => '<div class="gt">' + g + '</div>' + a.map(([k, n, u, t]) => '<label title="' + t + '"><span>' + n + '</span><input data-k="' + k + '" inputmode="decimal" autocomplete="off"><em>' + u + '</em></label>').join('')).join('');
+const inps = [...document.querySelectorAll('input[data-k]')], LIM = Object.fromEntries(FIELDS.flatMap(g => g[1]).map(a => [a[0], [a[4], a[5]]]));
+const show = i => { i.value = String(XP[i.dataset.k]).replace('.', ','); i.classList.remove('err'); i.removeAttribute('aria-invalid'); i.title = ''; };
+for (const i of inps) { show(i);
+  i.oninput = () => { clearTimeout(i.tm); i.tm = setTimeout(() => { const [a, b] = LIM[i.dataset.k], s = i.value.trim().replace(',', '.'), v = s === '' ? NaN : Number(s), ok = v >= a && v <= b;
+    i.classList.toggle('err', !ok); i.setAttribute('aria-invalid', !ok); i.title = ok ? '' : 'Введите число от ' + f(a, a % 1 ? 2 : 0) + ' до ' + f(b); if (ok && XP[i.dataset.k] !== v) { XP[i.dataset.k] = v; render(); } }, 350); };
+  i.onblur = () => { if (i.classList.contains('err')) show(i); }; }
+$('reset').onclick = () => { for (const i of inps) clearTimeout(i.tm); Object.assign(XP, DEF); inps.forEach(show); render(); };
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; draw(); } });
+render();
+</script>
+</body>
+</html>
