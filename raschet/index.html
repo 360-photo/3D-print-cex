@@ -13,7 +13,7 @@
   main { max-width:1080px; margin:0 auto; padding:28px 20px 40px; }
   h1 { font-size:26px; line-height:1.25; margin:0 0 6px; text-wrap:balance; }
   h2 { font-size:17px; margin:0 0 4px; }
-  p { margin:0; } .lead { color:var(--t2); max-width:70ch; }
+  p { margin:0; } .lead { color:var(--t2); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
   .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 14px; }
   .mode .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -39,7 +39,7 @@
   label em { font-style:normal; color:var(--t3); font-size:13px; }
   input { width:100%; min-height:36px; font:inherit; text-align:right; color:var(--t); background:#15171a; border:1px solid #4a4f58; border-radius:8px; padding:4px 9px; } input.err { border-color:#ff5a50; }
   :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
-  .ain { display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; margin:2px 0 10px; } .ain b { font-weight:600; display:flex; align-items:center; gap:8px; } .ain b i { width:12px; height:12px; border-radius:4px; background:var(--acc); } .ain label { grid-template-columns:auto 74px 40px; }
+  .ain { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin:2px 0 10px; } .ain b { font-weight:600; display:flex; align-items:center; gap:8px; } .ain b i { width:12px; height:12px; border-radius:4px; background:var(--acc); } .ain label, .oin label { grid-template-columns:auto 64px auto; gap:8px; }
   summary { display:flex; justify-content:space-between; align-items:center; gap:16px; cursor:pointer; list-style:none; border-radius:8px; } summary::-webkit-details-marker { display:none; } summary .cap { display:block; margin:0; } details[open] summary { margin-bottom:12px; }
   .tg { flex:none; font-size:14px; border:1px solid #4a4f58; background:#2c3036; border-radius:9px; padding:7px 14px; } .tg::after { content:'Раскрыть'; } details[open] .tg::after { content:'Свернуть'; } summary:hover .tg { background:#383d45; }
   .ways { display:grid; gap:0; margin-top:8px; } .way { display:grid; grid-template-columns:1.25fr 150px 1.3fr 1.3fr; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:14px; color:var(--t2); }
@@ -47,13 +47,13 @@
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:28px; border-top:1px solid var(--line); padding-top:16px; margin-top:4px; color:var(--t2); } .rules h3 { margin:0 0 6px; font-size:15px; color:var(--t); } .rules ul, .rules ol { margin:0; padding-left:20px; } .rules li + li { margin-top:6px; } .rules b { color:var(--t); }
   .btns { display:flex; gap:8px; } #anim { display:block; width:100%; height:350px; margin-top:4px; }
   .scale { display:flex; align-items:center; gap:8px; color:var(--t2); font-size:13px; margin-top:8px; flex-wrap:wrap; } .scale i { width:150px; height:10px; border-radius:5px; } .scale b { width:14px; height:10px; border-radius:3px; background:#d9d5bf; margin-left:12px; }
-  .own { margin-top:20px; border-color:rgba(111,177,255,.45); } .oin { display:grid; grid-template-columns:1fr 230px 250px; gap:24px; align-items:center; } .oin label { grid-template-columns:1fr 74px 40px; } .oin input[type=range] { accent-color:var(--acc); padding:0; min-height:32px; background:none; border:0; }
+  .own { margin-top:20px; border-color:rgba(111,177,255,.45); } .oin { display:grid; grid-template-columns:1fr auto auto; gap:20px; align-items:center; } .oin input[type=range] { accent-color:var(--acc); padding:0; min-height:32px; background:none; border:0; }
   .ores { display:grid; grid-template-columns:200px 1fr 1.2fr; gap:24px; margin-top:14px; align-items:start; } .ores .big { margin-top:4px; } .ores .rk { margin-top:6px; } .ores ul { margin:6px 0 0; padding-left:18px; color:var(--t2); font-size:14px; }
   .opt { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); color:var(--t2); } .opt b { color:#7ee29b; } .opt button { flex:none; }
   #tip { position:fixed; z-index:9; pointer-events:none; background:#0d0e10; border:1px solid #4a4f58; border-radius:8px; padding:6px 10px; font-size:13px; max-width:260px; }
   @media (max-width:760px) {
     .way { grid-template-columns:1fr; gap:8px; } .rules { grid-template-columns:1fr; gap:18px; }
-    .ain { flex-direction:column; align-items:stretch; margin-top:16px; } .ain label { grid-template-columns:1fr 84px 54px; }
+    .ain { flex-direction:column; align-items:stretch; margin-top:16px; } .ain label, .oin label { grid-template-columns:1fr 84px 36px; }
     .oin, .ores { grid-template-columns:1fr; gap:10px; } .opt { flex-direction:column; align-items:flex-start; }
     main { padding:18px 12px 32px; } h1 { font-size:21px; } .card { padding:14px 12px; }
     .modes { grid-template-columns:1fr; gap:10px; } .big { font-size:32px; margin-top:2px; }
@@ -141,7 +141,7 @@ const sg = (v, d = 0) => (Math.round(v * 10 ** d) > 0 ? '+' : '') + f(v, d);
 // новый горячий слой ложится каждые dtLayer секунд; берётся состояние после 120 слоёв.
 function cool(dtLayer) {
   const h = XP.layerH / 1000, per = Math.max(2, Math.round(h / 0.4e-3)), dz = h / per, w = XP.beadW / 1000;
-  const k = XP.kTh, rc = XP.rho * XP.cp, a = k / rc, air = XP.tAir, hTop = dtLayer >= 80 ? XP.hTop : XP.hTop2, side = 2 * XP.hSide / w / rc, nL = 120;
+  const k = XP.kTh, rc = XP.rho * XP.cp, a = k / rc, air = XP.tAir, hTop = dtLayer >= 80 ? XP.hTop : XP.hTop2, side = 2 * XP.hSide / w / rc, nL = Math.max(20, Math.min(120, Math.ceil(14400 / dtLayer))); dtLayer = Math.min(dtLayer, 1800);
   const dt = Math.min(0.5, 0.4 * dz * dz / a);
   let T = new Float64Array(nL * per + 2), Tn = new Float64Array(T.length), n = 0;
   for (let L = 0; L < nL; L++) {
@@ -160,7 +160,7 @@ function cool(dtLayer) {
   const prof = []; for (let i = n - 1; i >= 0; i--) prof.push(T[i]);
   // до самой глубокой горячей точки: под обдувом верх бывает холоднее, чем стенка внутри
   let soft = 0; prof.forEach((t, i) => { if (t > XP.tg) soft = (i + 1) * dz; });
-  return { prof, dz, soft: soft * 1000, under: T[n - 1 - Math.floor(per / 2)] };
+  return { prof, dz, soft: soft * 1000, all: soft > nL * h * .95, under: T[n - 1 - Math.floor(per / 2)] };
 }
 // во сколько раз дольше печатается средняя панель МФЗ, если крупные замедлить до предела робота и экструдера
 function slow(s) {
@@ -178,7 +178,7 @@ function calc() {
     if (r.v > XP.vMax) r.notes.push('скорость ' + f(r.v) + ' мм/с выше предела ' + f(XP.vMax));
     if (r.kg > XP.extMax) r.notes.push('экструдер не даст ' + f(r.kg, 1) + ' кг/ч');
     r.v1 = r.notes.length ? 'bad' : r.s === 80 ? 'ok' : r.d > XP.bad ? 'bad' : r.d > XP.risk ? 'risk' : 'ok';
-    r.vt = r.notes.length ? 'не потянет' : { ok: r.s === 80 ? 'как сейчас' : 'норма', risk:'риск брака', bad:'брак вероятен' }[r.v1];
+    r.vt = r.notes.length ? 'выше предела' : { ok: r.s === 80 ? 'как сейчас' : 'норма', risk:'риск брака', bad:'брак вероятен' }[r.v1];
     return r;
   };
   const res = MODES.map(mode);
@@ -217,7 +217,7 @@ function render() {
     '<p>Слой 80 с принят за рабочий режим. Границы «риск брака» (+' + f(XP.risk) + ' %) и «брак вероятен» (+' + f(XP.bad) + ' %) - допущения, в цехе они не проверены.</p><p>Шкала риска показывает, насколько режим выходит за границу брака. Это не процент вероятности: для него нужна статистика брака по пробным печатям.</p>' +
     '<p>Число роботов выведено из сегодняшней выработки: роботов, печатающих круглосуточно, примерно ' + f(R.nEff) + '.</p><p>Размеры панели, путь слоя и запас подачи - средние по 158 файлам G-кода МФЗ. Время обслуживания и свойства пластика приняты, их нужно уточнить.</p>';
   OPT = best(XP.hTop2); OPT3 = best(XP.hTop * 3); ownS = ownS || OPT; own(); grow();
-  draw(); anReset(); if (!AN.on) AN.w.forEach(w => anStep(w, AN.NL * Math.min(55, ownS) - 1)); anDraw();
+  draw(); anReset(); if (!AN.on) AN.w.forEach(w => anStep(w, AN.NL * 55 - 1)); anDraw();
   $('sc0').textContent = f(XP.tg) + ' °C'; $('sc1').textContent = f(XP.tDep) + ' °C, не остыл'; $('scg').style.background = 'linear-gradient(90deg,' + [0.001,.25,.5,.75,1].map(u => heat(XP.tg + (XP.tDep - XP.tg) * u)).join(',') + ')';
 }
 // Оптимум: самый короткий слой, при котором не остыло не больше чем на risk % сверх режима 80 с и средняя панель не упирается в пределы
@@ -256,20 +256,21 @@ function grow() {
 const toV = s => XP.path * 1000 / s;
 function own(skip) {
   const x = R.mode(ownS), li = [];
-  const tv = { oS: ownS, oT: String(ownS).replace('.', ','), oV: toV(ownS).toFixed(1).replace('.', ',') }; tv.oT2 = tv.oT; tv.oV2 = tv.oV;
+  const tv = { oS: ownS, oT: String(ownS).replace('.', ','), oV: (toV(ownS) < 1 ? String(+toV(ownS).toPrecision(2)) : toV(ownS).toFixed(1)).replace('.', ',') }; tv.oT2 = tv.oT; tv.oV2 = tv.oV;
   for (const k in tv) if (k !== skip) $(k).value = tv[k];
   if (x.d > XP.bad) li.push('Слои сминаются под соплом, появляется волна', 'Панель может потерять высоту или завалиться'); else if (x.d > XP.risk) li.push('Возможны волна и небольшое сминание слоёв', 'Сначала нужна пробная печать'); else li.push(ownS > 80 ? 'Стенка остывает лучше, чем сейчас, но выработка ниже' : ownS === 80 ? 'Сегодняшний режим' : 'Стенка остывает почти как сейчас');
-  x.notes.forEach(n => li.push(n[0].toUpperCase() + n.slice(1)));
-  if (x.lim) li.push('Не хватит скорости робота или подачи экструдера: ' + x.lim + ' из ' + PAN.length + ' панелей МФЗ, их придётся замедлить');
+  if (ownS > 120) li.push('Слой сильно остывает: следующий может хуже с ним сцепиться');
+  if (x.notes.length) li.push('Для средней панели это быстрее, чем может оборудование: слой не короче ' + Math.ceil(Math.max(XP.path * 1000 / XP.vMax, x.kg * ownS / XP.extMax)) + ' с. Выработка показана с учётом этого предела');
+  if (x.lim && x.lim < PAN.length) li.push('Не хватит скорости робота или подачи экструдера: ' + x.lim + ' из ' + PAN.length + ' панелей МФЗ, их придётся замедлить');
   const dq = x.q - XP.q0;
   $('oR').innerHTML = '<div><span class="vd ' + x.v1 + '">' + x.vt + '</span><div class="big">' + f(x.q) + '<small>м² в сутки</small></div><div class="sub">' + (Math.round(dq) ? sg(dq) + ' м² к сегодняшним ' + f(XP.q0) : 'как сегодня') + '</div></div>' +
-    '<div><div class="sub">Не успевает остыть: верхние ' + f(x.cm.soft) + ' мм' + (ownS === 80 ? '' : ' (' + sg(x.d) + ' %)') + '</div>' + risk(x) + '</div><div><b>Чего ждать</b><ul>' + li.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
+    '<div><div class="sub">' + (x.cm.soft < XP.layerH ? 'Слой успевает остыть полностью' : 'Не успевает остыть: верхние ' + f(x.cm.soft) + ' мм' + (x.cm.all ? ' и больше' : ownS === 80 ? '' : ' (' + sg(x.d) + ' %)')) + '</div>' + risk(x) + '</div><div><b>Чего ждать</b><ul>' + li.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
   const o = R.mode(OPT);
   $('oO').innerHTML = (OPT < 80 ? '<b>Оптимально по расчёту: ' + OPT + ' с на слой (' + f(toV(OPT)) + ' мм/с), ' + f(o.q) + ' м² в сутки.</b> Это самый быстрый режим, при котором не остыло не больше чем на ' + f(XP.risk) + ' % сверх сегодняшнего' : '<b>Оптимально по расчёту: 80 с на слой, как сейчас.</b> Быстрее растёт риск брака') + (XP.hTop2 < XP.hTop * 3 && OPT3 < OPT ? '. Если усилить обдув верха втрое, можно дойти до ' + OPT3 + ' с.' : '.') + ' Начинать с пробной печати.';
 }
 for (const id of ['oS', 'oT', 'oV', 'oT2', 'oV2']) $(id).addEventListener('input', () => {
-  const v = Number($(id).value.trim().replace(',', '.')), t = id[1] === 'V' ? Math.round(toV(v) * 10) / 10 : v, ok = v > 0 && t >= 40 && t <= 120;
-  if (id !== 'oS') { $(id).classList.toggle('err', !ok); $(id).title = ok ? '' : id[1] === 'T' ? 'Введите от 40 до 120 с' : 'Введите от ' + f(toV(120)) + ' до ' + f(toV(40)) + ' мм/с'; }
+  const raw = $(id).value.trim().replace(',', '.'), v = Number(raw), t = id[1] === 'V' ? Math.max(.1, Math.round(toV(v) * 10) / 10) : v, ok = v > 0 && isFinite(v);
+  $(id).classList.toggle('err', !ok && raw !== ''); $(id).title = ok ? '' : 'Введите число больше нуля';
   if (ok) { ownS = t; for (const k of ['oT', 'oV', 'oT2', 'oV2']) $(k).classList.remove('err'); own(id); anOwn(); }
 });
 for (const id of ['oT', 'oV', 'oT2', 'oV2']) $(id).addEventListener('blur', () => { $(id).classList.remove('err'); $(id).title = ''; own(); });
@@ -368,7 +369,7 @@ function anDraw() {
 let anLast = 0;
 function anLoop(now) {
   const d = Math.min(.05, (now - anLast) / 1000); anLast = now;
-  if (AN.on && AN.seen) { if (AN.w.some(w => w.n >= AN.NL && w.t >= w.s)) { AN.hold += d; if (AN.hold > 5) anReset(); } else AN.w.forEach(w => anStep(w, d * AN.K)); anDraw(); }
+  if (AN.on && AN.seen) { if (AN.w[2].n >= AN.NL && AN.w[2].t >= 55) { AN.hold += d; if (AN.hold > 5) anReset(); } else AN.w.forEach(w => anStep(w, d * AN.K)); anDraw(); }
   requestAnimationFrame(anLoop);
 }
 const anBtn = () => { $('play').textContent = AN.on ? 'Пауза' : 'Пуск'; };
