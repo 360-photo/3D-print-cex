@@ -45,6 +45,7 @@
   .ways { display:grid; gap:0; margin-top:8px; } .way { display:grid; grid-template-columns:1.25fr 150px 1.3fr 1.3fr; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:14px; color:var(--t2); }
   .way h3 { margin:0 0 2px; font-size:15px; color:var(--t); } .way .q { font-size:24px; font-weight:700; color:var(--t); line-height:1.2; } .way .q small { font-size:13px; font-weight:400; color:var(--t2); } .way .up { color:#7ee29b; } .way strong { display:block; color:var(--t); font-weight:600; }
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:28px; border-top:1px solid var(--line); padding-top:16px; margin-top:4px; color:var(--t2); } .rules h3 { margin:0 0 6px; font-size:15px; color:var(--t); } .rules ul, .rules ol { margin:0; padding-left:20px; } .rules li + li { margin-top:6px; } .rules b { color:var(--t); }
+  .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; } .go { position:relative; flex:none; display:inline-flex; align-items:center; gap:5px; margin-top:2px; padding:4px 12px 4px 9px; font-size:13px; font-weight:600; color:var(--acc); background:rgba(111,177,255,.12); border:1px solid rgba(111,177,255,.45); border-radius:999px; text-decoration:none; } .go:hover { background:rgba(111,177,255,.24); } .go::after { content:''; position:absolute; inset:-8px; }
   .btns { display:flex; gap:8px; } #anim { display:block; width:100%; height:350px; margin-top:4px; }
   .scale { display:flex; align-items:center; gap:8px; color:var(--t2); font-size:13px; margin-top:8px; flex-wrap:wrap; } .scale i { width:150px; height:10px; border-radius:5px; } .scale b { width:14px; height:10px; border-radius:3px; background:#d9d5bf; margin-left:12px; }
   .own { margin-top:20px; border-color:rgba(111,177,255,.45); } .oin { display:grid; grid-template-columns:1fr auto auto; gap:20px; align-items:center; } .oin input[type=range] { accent-color:var(--acc); padding:0; min-height:32px; background:none; border:0; }
@@ -64,7 +65,7 @@
 </head>
 <body>
 <main>
-  <h1>Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1>
+  <div class="hd"><h1>Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1><a class="go" href="../" title="Открыть виртуальный цех"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7.5 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Цех</a></div>
   <p class="lead" id="lead"></p>
   <section class="card own gap">
     <h2>Проверьте свою скорость</h2><p class="cap">Двигайте ползунок или введите число: время слоя и скорость связаны. Скорость дана для средней панели МФЗ</p>
