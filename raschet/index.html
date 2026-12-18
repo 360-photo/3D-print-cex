@@ -64,6 +64,12 @@
   .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 24px; margin-top:10px; } .mg .big { font-size:34px; margin-top:0; white-space:nowrap; } .mg .sub { margin-top:2px; }
   .tb { position:relative; height:12px; border-radius:6px; margin-top:34px; overflow:visible; display:flex; } .tb i { height:100%; } .tb i:first-child { border-radius:6px 0 0 6px; } .tb i:last-of-type { border-radius:0 6px 6px 0; } .tb u { position:absolute; top:-4px; width:2px; height:20px; margin-left:-1px; background:var(--t); } .tb span { position:absolute; bottom:20px; transform:translateX(-50%); font-size:13px; font-weight:600; white-space:nowrap; } .tb .l { transform:translateX(calc(-100% + 4px)); color:var(--t2); } .tb .r { transform:translateX(-4px); }
   .lg { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:12px; font-size:13px; color:var(--t2); } .lg i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; } .ml { margin:16px 0 0; padding:14px 0 0 18px; border-top:1px solid var(--line); color:var(--t2); } .ml b { color:var(--t); }
+  .zr { display:grid; grid-template-columns:34px minmax(0,1fr) 112px 150px 34px; gap:10px; align-items:center; padding:5px 0; } .zr.h { color:var(--t3); font-size:13px; padding:0; } .zr.h span:nth-child(n+3) { text-align:right; } .zr input.zn { text-align:left; } .zr .zd { text-align:right; font-size:14px; color:var(--t2); } .zr .zd.late { color:#ff9d96; } .zr .zd.ok { color:#7ee29b; }
+  .zr button { min-height:34px; padding:0; width:34px; background:none; border-color:transparent; color:var(--t3); } .zr button:hover { background:#383d45; color:var(--t); } .zr.x { grid-template-columns:34px minmax(0,1fr) 112px 112px 84px 150px 34px; }
+  .zs { display:flex; justify-content:space-between; gap:12px; padding:10px 0 0; margin-top:6px; border-top:1px solid var(--line); font-weight:600; } #zD.drop { outline:2px dashed var(--acc); outline-offset:4px; } .za { margin-top:12px; } .ex { color:#ffc766; font-size:14px; margin-bottom:8px; }
+  .sg { display:grid; grid-template-columns:1fr 1fr; gap:14px 32px; } .sg h3 { margin:0 0 6px; font-size:14px; font-weight:600; } .s4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px 20px; margin-top:16px; } .s4 label { display:block; } .s4 input { margin-top:4px; text-align:left; } .ck { display:flex; align-items:center; gap:10px; margin-top:12px; cursor:pointer; } .ck input { width:18px; min-height:18px; height:18px; flex:none; accent-color:var(--acc); }
+  #sR h2 { font-size:22px; } #sR .mg { grid-template-columns:repeat(3,1fr); } #sR .mg .big { white-space:normal; font-size:28px; } .pb { height:10px; border-radius:5px; background:rgba(255,80,70,.35); margin:18px 0 6px; overflow:hidden; } .pb i { display:block; height:100%; background:var(--acc); }
+  .av { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-top:1px solid var(--line); } .av > span:last-child { text-align:right; flex:none; } .av .sub { display:block; } .gd { color:#7ee29b; } .wn { color:#ffc766; } .bd { color:#ff9d96; }
   #tip { position:fixed; z-index:9; pointer-events:none; background:#0d0e10; border:1px solid #4a4f58; border-radius:8px; padding:6px 10px; font-size:13px; max-width:260px; }
   @media (max-width:760px) {
     .way { grid-template-columns:1fr; gap:8px; } .rules { grid-template-columns:1fr; gap:18px; }
@@ -77,6 +83,8 @@
     .mb { flex-direction:column; align-items:flex-start; } .mg { grid-template-columns:1fr 1fr; gap:14px; } .mg .big { font-size:28px; } .seg button { padding:7px 10px; font-size:13px; }
     .two, .flds { grid-template-columns:1fr; } th, td { padding:7px 3px; font-size:13px; } th:first-child { width:37%; }
     label { grid-template-columns:1fr 84px 54px; } input { font-size:16px; }
+    .zr, .zr.x { grid-template-columns:34px minmax(0,1fr) 96px 34px; gap:4px 8px; padding:8px 0; border-bottom:1px solid var(--line); } .zr.h { display:none; } .zr .zd { grid-column:2/4; grid-row:2; text-align:left; } .zr.x .zp, .zr.x .zt { grid-row:3; } .zr.x .zp { grid-column:2; } .zr.x .zt { grid-column:3; } .zr .zx { grid-column:4; grid-row:1; }
+    .sg { grid-template-columns:1fr; } .s4 { grid-template-columns:1fr 1fr; gap:12px; } #sR .mg { grid-template-columns:1fr 1fr; } #sR .mg .big { font-size:23px; } .av { flex-direction:column; gap:2px; } .av > span:last-child { text-align:left; }
   }
 </style>
 </head>
@@ -84,11 +92,29 @@
 <main>
   <div class="hd"><h1 id="h1">Можно ли печатать панели быстрее: слой 80, 60 или 55 секунд</h1><a class="go" href="../" title="Открыть виртуальный цех"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7.5 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Цех</a></div>
   <p class="lead" id="lead"></p>
-  <div class="seg tabs" role="tablist" aria-label="Раздел"><button role="tab" aria-selected="true" id="tA" aria-controls="pA">Скорость печати PETG</button><button role="tab" aria-selected="false" id="tB" aria-controls="pB">Подбор для материала</button></div>
+  <div class="seg tabs" role="tablist" aria-label="Раздел"><button role="tab" aria-selected="true" id="tA" aria-controls="pA">Скорость печати PETG</button><button role="tab" aria-selected="false" id="tB" aria-controls="pB">Подбор для материала</button><button role="tab" aria-selected="false" id="tC" aria-controls="pC">Сроки печати</button></div>
   <div id="pB" role="tabpanel" aria-labelledby="tB" hidden>
     <section class="card gap"><h2>Материал</h2><p class="cap">Выберите материал или введите свои данные, результат обновится сразу</p><div class="seg" id="mP"></div><p class="mn" id="mN"></p><div class="flds mf" id="mF"></div><details class="md"><summary><span><h3 class="sh">Уточнить</h3><span class="cap">Уже заполнено, меняйте, только если знаете точнее</span></span><span class="tg"></span></summary><div class="flds" id="mF2"></div></details></section>
     <section class="card own gap" id="mR" aria-live="polite"></section>
     <section class="card txt gap" id="mH"></section>
+  </div>
+  <div id="pC" role="tabpanel" aria-labelledby="tC" hidden>
+    <section class="card gap" id="zD"><h2>Что печатаем</h2><p class="cap">Печатаем по порядку сверху вниз. Данные остаются только в вашем браузере, на сайт они не отправляются</p>
+      <p class="ex" id="zE">Это пример. Впишите свои площади вручную или загрузите Excel.</p><div id="zT"></div><div class="zs"><span>Осталось напечатать</span><span id="zS"></span></div>
+      <div class="seg za"><button id="zA">Добавить зону</button><button id="zF">Загрузить Excel</button><button id="zM" aria-pressed="false">Напечатано и темп</button><button id="zC">Очистить</button><input type="file" id="zI" accept=".xlsx" hidden></div><p class="mn" id="zN" aria-live="polite" hidden></p></section>
+    <section class="card gap"><h2>Как работаем</h2><p class="cap" id="sP"></p>
+      <div class="sg"><div><h3>Люди в цехе</h3><div class="seg" data-o="H"><button data-v="24">Круглосуточно</button><button data-v="12">Смена 12 ч</button><button data-v="8">Смена 8 ч</button></div></div>
+      <div><h3>Дни</h3><div class="seg" data-o="cal"><button data-v="all">Без выходных</button><button data-v="hol">Кроме праздников</button><button data-v="5">Пятидневка</button></div></div></div>
+      <label class="ck" id="sNl"><input type="checkbox" id="sNi"><span>Робот допечатывает панель без людей: ночью и в выходные</span></label>
+      <div class="s4"><label>Старт печати<input type="date" id="s_start"></label><label>Нужно закончить к<input type="date" id="s_dl"></label><label>Роботов, до 25<input id="s_N" inputmode="numeric" autocomplete="off"></label><label>Время слоя, с<input id="s_s" inputmode="decimal" autocomplete="off"></label></div>
+      <details class="md"><summary><span><h3 class="sh">Материал и уточнения</h3><span class="cap" id="sMc"></span></span><span class="tg"></span></summary><div class="seg" data-o="mat" style="margin-top:12px"></div><div class="flds mf" id="sF"></div><label style="grid-template-columns:1fr;margin-top:12px;gap:4px">Свои нерабочие дни, через запятую<input id="s_off" style="text-align:left" placeholder="01.08.2027-14.08.2027, 31.12.2027" autocomplete="off"></label></details></section>
+    <section class="card own gap" id="sR" aria-live="polite"></section>
+    <section class="card gap" id="sA"></section>
+    <section class="card txt gap"><details><summary><span><h2>Как посчитано</h2><span class="cap">Допущения расчёта сроков</span></span><span class="tg"></span></summary>
+      <p>Каждый робот печатает панель целиком, потом её снимают и готовят стол. Обслуживание идёт только при людях. Смена начинается в 8:00. Все роботы заняты одинаково, переход между зонами времени не занимает.</p>
+      <p>За основу взята средняя панель МФЗ: 2,13 м², высота 1720 мм. При слое 80 с и 25 роботах круглосуточно это около 90 м² в сутки. Если зона печатается быстрее или медленнее, измените её темп: 100 % - как панели МФЗ.</p>
+      <p>Выходные и праздники - по производственному календарю РФ на 2026 и 2027 годы с переносами. Для 2028 года и дальше переносы не учтены.</p>
+      <p>Брак и простои по умолчанию 0 %. Реальный срок будет дольше, поэтому впишите свои значения.</p></details></section>
   </div>
   <div id="pA" role="tabpanel" aria-labelledby="tA">
   <div class="card mb" id="mB" hidden><span id="mBt"></span><button id="mOff">Вернуть PETG</button></div>
@@ -543,13 +569,170 @@ function matShow() {
   inps.forEach(show); render();
 }
 $('mOff').onclick = () => { matOff(); $('tA').focus(); };
+// b: false - скорость, true - материал, 'srok' - сроки
 function tab(b) {
-  $('pA').hidden = b; $('pB').hidden = !b; $('tA').setAttribute('aria-selected', !b); $('tB').setAttribute('aria-selected', b);
-  $('h1').textContent = b ? 'Подбор настроек печати для материала' : H1; $('lead').hidden = b;
-  if (b) matRender(); else { if (XP.mat && matSig !== mk + JSON.stringify(MX)) { const m = matCalc(); if (m.P.tg < m.P.tDep && m.start && m.min) matOn(m); else matOff(); } draw(); anReset(); anDraw(); }
+  const c = b === 'srok'; $('pA').hidden = !!b; $('pB').hidden = b !== true; $('pC').hidden = !c; $('tA').setAttribute('aria-selected', !b); $('tB').setAttribute('aria-selected', b === true); $('tC').setAttribute('aria-selected', c);
+  $('h1').textContent = c ? 'Сколько будем печатать и успеем ли к сроку' : b ? 'Подбор настроек печати для материала' : H1; $('lead').hidden = !!b;
+  if (c) srokShow(); else if (b) matRender(); else { if (XP.mat && matSig !== mk + JSON.stringify(MX)) { const m = matCalc(); if (m.P.tg < m.P.tDep && m.start && m.min) matOn(m); else matOff(); } draw(); anReset(); anDraw(); }
 }
-$('tA').onclick = () => { history.replaceState(null, '', location.pathname + location.search); tab(false); }; $('tB').onclick = () => { history.replaceState(null, '', '#material'); tab(true); };
-anBtn(); render(); if (location.hash === '#material') tab(true); requestAnimationFrame(anLoop);
+$('tA').onclick = () => { history.replaceState(null, '', location.pathname + location.search); tab(false); }; $('tB').onclick = () => { history.replaceState(null, '', '#material'); tab(true); }; $('tC').onclick = () => { history.replaceState(null, '', '#srok'); tab('srok'); };
+// --- сроки печати: объём, смены, календарь, срок сдачи. Роботов в цехе 25, больше не предлагаем (решение пользователя)
+const DAY = 864e5, NMAX = 25, today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
+const isoD = n => new Date(n * DAY).toISOString().slice(0, 10), dIso = s => /^\d{4}-\d\d-\d\d$/.test(s) && +s.slice(0, 4) > 2019 && +s.slice(0, 4) < 2100 ? Date.parse(s) / DAY : null;
+const dTxt = n => new Date(n * DAY).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }).replace(/\s*г\.$/, '');
+const pl = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return f(n) + ' ' + (x > 10 && x < 20 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c); }, days = n => pl(n, 'день', 'дня', 'дней');
+// официальные переносы: 2026 - с 3 и 4 января на 9 января и 31 декабря; 2027 - с 2 и 3 января на 5 ноября и 31 декабря, рабочая суббота 20 февраля вместо 22 февраля
+const OFFX = { '2026-01-09':1, '2026-12-31':1, '2027-11-05':1, '2027-12-31':1, '2027-02-22':1, '2027-02-20':0 }, HD = ['02-23', '03-08', '05-01', '05-09', '06-12', '11-04'];
+const memo = g => { const m = {}; return n => m[n] ?? (m[n] = g(n)); }, wd = n => new Date(n * DAY).getUTCDay(), wkd = n => wd(n) % 6 === 0;
+const isHol = memo(n => { const s = isoD(n).slice(5); return s >= '01-01' && s <= '01-08' || HD.includes(s); });
+const off5 = memo(n => { const x = OFFX[isoD(n)]; if (x !== undefined) return !!x; if (wkd(n) || isHol(n)) return true;
+  return wd(n) === 1 && [1, 2].some(k => isHol(n - k) && isoD(n - k).slice(5) > '01-08'); }); // праздник в субботу или воскресенье переходит на понедельник
+const SD = () => ({ z:[['Зона 1', 1000, 0, 100], ['Зона 2', 600, 0, 100]], ex:1, H:24, cal:'all', night:1, start:today(), dl:today() + 30, N:25, s:80, mat:'petg', service:1.5, def:0, down:0, area:DEF.area, hPanel:DEF.hPanel, off:'' });
+const SF = [['service', 'Обслуживание между панелями', 'ч', 'Снять панель, очистить стол, загрузить код, разогрев. Принято, в цехе не замерено', 0, 48], ['def', 'Брак, который перепечатываем', '%', 'Сколько квадратных метров из напечатанных уходит в брак', 0, 90], ['down', 'Простои роботов', '%', 'Ремонт, наладка, нет материала', 0, 90], ['area', 'Площадь одной панели', 'м²', 'Средняя панель МФЗ 2,13 м². Если печатаете по 2-3 панели за запуск, впишите их общую площадь', .05, 50], ['hPanel', 'Высота панели', 'мм', 'Средняя панель МФЗ 1720 мм', 50, 10000]];
+let S = SD(), zMore = false; try { const o = JSON.parse(localStorage.getItem('srok1')); if (o && Array.isArray(o.z)) { S = { ...S, ...o }; zMore = S.z.some(a => a[2] || a[3] !== 100); } } catch (e) {}
+const keep = () => { try { localStorage.setItem('srok1', JSON.stringify(S)); } catch (e) {} };
+// материал: время слоя для старта, самый короткий слой и он же с обдувом втрое сильнее
+const packM = {};
+function pack(k) {
+  const x = k === 'my' ? { ...MX } : { ...MG, ...MATS[k][1] }, sig = JSON.stringify(x); if (packM[sig]) return packM[sig];
+  const a = [mk, MX]; mk = k; MX = x; const m = matCalc(); MX = { ...x, hTop:x.hTop * 3, ok:0 }; const m3 = matCalc(); [mk, MX] = a;
+  const kv = x.path / DEF.path, kk = kv * x.rho / DEF.rho * x.beadW * x.layerH / (DEF.beadW * DEF.layerH), bad = x.tg >= x.tDep || !m.start || !m.min;
+  return packM[sig] = { bad, start:m.start, min:m.min, fan:m3.min || m.min, kv, kk, layerH:x.layerH };
+}
+// часы печати одной панели при времени слоя s, с поправкой на пределы робота и экструдера
+function prnH(s) { const p = pack(S.mat), k = 80 / s; let a = 0, b = 0; for (const [v, kg, t] of PAN) { a += t / Math.min(k, DEF.vMax / (v * p.kv), DEF.extMax / (kg * p.kk)); b += t / k; } return S.hPanel / p.layerH * s / 3600 * a / b; }
+const offSet = t => { const r = []; let bad = 0; for (const q of t.split(/[,;]/).map(v => v.trim()).filter(Boolean)) { const m = q.match(/^(\d\d?)\.(\d\d?)\.(\d{4})(?:\s*[-–—]\s*(\d\d?)\.(\d\d?)\.(\d{4}))?$/), g = (a, b, c) => { const n = Date.UTC(+c, b - 1, +a) / DAY; return isoD(n) === c + '-' + b.padStart(2, '0') + '-' + a.padStart(2, '0') ? n : null; };
+  const a = m ? g(m[1], m[2], m[3]) : null, b = m && m[4] ? g(m[4], m[5], m[6]) : a; if (a === null || b === null || b < a) bad = 1; else r.push([a, b]); } return { r, bad }; };
+// t - часы от 0:00 дня старта; все роботы идут одинаково, за один оборот o.N панелей
+function sched(o) {
+  const z = S.z.filter(a => a[1] > a[2]), P = prnH(o.s), off = offSet(S.off).r, W = {}, LIM = 24 * 366 * 12;
+  const work = d => W[d] ?? (W[d] = !(off.some(([a, b]) => S.start + d >= a && S.start + d <= b) || (o.cal === '5' ? off5(S.start + d) : o.cal === 'hol' && isHol(S.start + d))));
+  const h0 = o.H === 24 ? 0 : 8, dayOf = t => Math.floor(t / 24 + 1e-9);
+  const next = t => { for (;;) { const d = dayOf(t), a = d * 24 + h0, b = a + o.H; if (t > LIM) return t; if (work(d) && t < b - 1e-9) return Math.max(t, a); t = (d + 1) * 24; } };
+  const till = t => { let d = dayOf(t); if (o.H < 24) return d * 24 + h0 + o.H; while (work(d + 1) && (d + 1) * 24 < t + P) d++; return (d + 1) * 24; };
+  const y = o.N * S.area * (1 - S.def / 100) * (1 - S.down / 100), need = z.map(a => a[1] - a[2]), tot = need.reduce((a, b) => a + b, 0), ends = [], dlT = o.dl ? (o.dl - S.start + 1) * 24 : 0;
+  let t = 8, i = 0, left = need[0], done = 0, atDl = 0, t1 = 0;
+  while (i < z.length) {
+    t = next(t);
+    if (!o.night) { let g = 0; while (t + P > till(t) + 1e-9) { t = next(till(t)); if (++g > 800 || t > LIM) return { fit:false, P }; } }
+    if (t > LIM) return { fit:false, long:true, P };
+    t += P; let c = 1;
+    while (i < z.length && c > 1e-9) { const r = y * z[i][3] / 100, q = Math.min(left, r * c); done += q; left -= q; c -= q / r; if (left < 1e-6) { ends[S.z.indexOf(z[i])] = S.start + Math.ceil(t / 24 - 1e-9) - 1; i++; left = need[i]; } }
+    if (t <= dlT + 1e-9) atDl = done; t1 = t;
+    let sv = S.service; while (sv > 1e-9) { t = next(t); if (t > LIM) return { fit:false, long:true, P }; const b = dayOf(t) * 24 + h0 + o.H, u = Math.min(sv, b - t); sv -= u; t += u; }
+  }
+  const end = S.start + Math.ceil(t1 / 24 - 1e-9) - 1; return { fit:true, P, end, ends, tot, atDl, rate:tot / (end - S.start + 1) };
+}
+// перебор того, что цех может изменить сам
+function advice(b) {
+  const p = pack(S.mat), cur = b.s, sv0 = S.service, out = [], sv1 = Math.max(.5, sv0 - .5);
+  const L = [[cur, 0, '']]; if (p.min < cur) L.push([p.min, 2, 'слой ' + f(p.min) + ' с вместо ' + f(cur, cur % 1 ? 1 : 0), 1]); if (p.fan < Math.min(cur, p.min)) L.push([p.fan, 5, 'слой ' + f(p.fan) + ' с и обдув втрое сильнее', 2]);
+  const Hs = [[b.H, 0, '']]; if (b.H < 12) Hs.push([12, 2, 'смена 12 ч']); if (b.H < 24) Hs.push([24, 3, 'люди в цехе круглосуточно']);
+  const Cs = [[b.cal, 0, '']]; if (b.cal === '5') Cs.push(['hol', 2, 'работать по субботам и воскресеньям']); if (b.cal !== 'all') Cs.push(['all', 3, 'работать без выходных и праздников']);
+  const Ns = [[b.N, 0, '']]; if (b.N < NMAX) Ns.push([NMAX, 1, 'все ' + NMAX + ' роботов']);
+  const Nt = [[b.night, 0, '']]; if (!b.night) Nt.push([1, 1, 'робот допечатывает без людей']);
+  const Ss = [[sv0, 0, '']]; if (sv1 < sv0) Ss.push([sv1, 2, 'обслуживание ' + f(sv1, 1) + ' ч вместо ' + f(sv0, 1)]);
+  for (const l of L) for (const h of Hs) for (const c of Cs) for (const n of Ns) for (const g of Nt) for (const v of Ss) {
+    const a = [n, g, l, v, c, h], txt = a.map(q => q[2]).filter(Boolean); if (!txt.length) continue;
+    S.service = v[0]; const q = sched({ ...b, s:l[0], H:h[0], cal:c[0], N:n[0], night:g[0] }); S.service = sv0;
+    if (q.fit) out.push({ txt, cost:a.reduce((w, e) => w + e[1], 0) + txt.length * .1, end:q.end, atDl:q.atDl, test:l[3], lv:[Ns.indexOf(n), Nt.indexOf(g), L.indexOf(l), Ss.indexOf(v), Cs.indexOf(c), Hs.indexOf(h)] }); }
+  return out;
+}
+const capF = s => s[0].toUpperCase() + s.slice(1);
+function srok() {
+  keep(); const p = pack(S.mat), tot = S.z.reduce((a, b) => a + Math.max(0, b[1] - b[2]), 0), always = S.H === 24 && S.cal === 'all' && !S.off, b = { s:S.s, H:S.H, cal:S.cal, N:S.N, night:S.night || always ? 1 : 0, dl:S.dl };
+  $('zS').textContent = f(tot) + ' м²'; $('zE').hidden = !S.ex; $('sNl').hidden = always;
+  $('sMc').textContent = MATS[S.mat][0] + ', обслуживание ' + f(S.service, S.service % 1 ? 1 : 0) + ' ч, брак ' + f(S.def) + ' %, простои ' + f(S.down) + ' %';
+  document.querySelectorAll('#pC .seg[data-o] button').forEach(e => e.setAttribute('aria-pressed', String(S[e.parentNode.dataset.o]) === e.dataset.v));
+  const R = $('sR'), A = $('sA'), zd = [...document.querySelectorAll('#zT .zr:not(.h) .zd')]; zd.forEach(e => { e.textContent = ''; e.className = 'zd'; });
+  const stop = (h, t) => { R.innerHTML = '<h2>' + h + '</h2><p class="lead">' + t + '</p>'; A.hidden = true; };
+  if (p.bad) { $('sP').textContent = ''; return stop('Материал не подходит', 'С такими свойствами стенка не успевает остыть. Проверьте числа на вкладке «Подбор для материала».'); }
+  $('sP').textContent = 'Одна панель: печать ' + f(prnH(S.s), 1) + ' ч и обслуживание ' + f(S.service, S.service % 1 ? 1 : 0) + ' ч';
+  if (!tot) return stop('Введите площадь', 'Добавьте зоны и их площадь в квадратных метрах.');
+  if (S.dl && S.dl < S.start) return stop('Срок раньше старта', 'Проверьте даты начала и окончания печати.');
+  const r = sched(b), thin = S.s < p.min ? '<p class="mn w">Слой короче ' + f(p.min) + ' с: стенка не успевает остыть или не хватает оборудования, вероятен брак.</p>' : '';
+  const row = (t, sub, v, c) => '<div class="av"><span>' + t + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span><span class="' + c + '">' + v + '</span></div>';
+  if (!r.fit) {
+    let m = 0; if (!r.long && S.H < 24) for (let s = Math.floor(S.s); s >= 10; s--) if (prnH(s) <= S.H) { m = s; break; }
+    stop(r.long ? 'Печать займёт больше 12 лет' : 'Панель не помещается в смену', r.long ? 'Проверьте площадь, темп и число роботов.' : 'Печать идёт ' + f(r.P, 1) + ' ч подряд, а ' + (S.H < 24 ? 'смена длится ' + S.H + ' ч' : 'рабочие дни кончаются раньше') + '. Останавливать нельзя: слой остынет, и на стенке останется шов.' + (m ? ' В смену панель поместится при слое ' + m + ' с' + (m < p.min ? ', но это быстрее допустимых ' + f(p.min) + ' с.' : '.') : ''));
+    if (r.long) return;
+  } else {
+    S.z.forEach((z, i) => { if (zd[i]) { zd[i].textContent = r.ends[i] ? 'к ' + new Date(r.ends[i] * DAY).toLocaleDateString('ru-RU', { timeZone:'UTC' }) : z[1] ? 'готово' : ''; if (r.ends[i] && S.dl) zd[i].classList.add(r.ends[i] > S.dl ? 'late' : 'ok'); } });
+    const late = S.dl ? r.end - S.dl : 0, len = r.end - S.start + 1, nd = S.dl ? S.dl - S.start + 1 : 0, cell = (v, n) => '<div><div class="sub">' + n + '</div><div class="big">' + v + '</div></div>';
+    R.innerHTML = '<h2 class="' + (!S.dl ? '' : late > 0 ? 'bd' : 'gd') + '">' + (!S.dl ? 'Закончим ' + dTxt(r.end) : late > 0 ? 'Не успеваем на ' + days(late) : late ? 'Успеваем, запас ' + days(-late) : 'Успеваем день в день') + '</h2><div class="mg">' + cell(dTxt(r.end), 'Закончим') + cell(f(r.rate) + '<small>м² в сутки</small>', 'Выработка в среднем') + (S.dl ? cell(f(Math.ceil(tot / nd)) + '<small>м² в сутки</small>', 'Нужно, чтобы успеть') : cell(days(len), 'Длительность')) + '</div>' +
+      (late > 0 ? '<div class="pb"><i style="width:' + r.atDl / tot * 100 + '%"></i></div><p class="sub">К ' + dTxt(S.dl) + ' будет готово ' + f(Math.floor(r.atDl / tot * 100)) + ' %, не хватит ' + f(tot - r.atDl) + ' м²</p>' : '') + (S.dl ? '<p class="sub" style="margin-top:8px">Печатаем ' + days(len) + ' по календарю, вместе с выходными</p>' : '') + thin;
+    if (S.dl && late <= 0) { let n = b.N; while (n > 1) { const q = sched({ ...b, N:n - 1 }); if (!q.fit || q.end > S.dl) break; n--; }
+      A.hidden = false; A.innerHTML = '<h2>Есть ли запас</h2><p class="lead">' + (n < b.N ? 'К этому сроку хватит ' + pl(n, 'робота', 'роботов', 'роботов') + ' из ' + b.N + '. Остальные - запас на ремонт и брак.' : 'Запаса по роботам нет: если хотя бы один встанет надолго, срок сдвинется.') + '</p>'; return; }
+  }
+  // сначала то, что цех может сделать сам; обдув втрое сильнее - отдельно в конце, его в цехе нет
+  const adv = advice(b), T = S.dl || 0, own = adv.filter(a => a.test !== 2), fan = adv.filter(a => a.test === 2), good = []; A.hidden = false;
+  const add = (from, n) => { let k = 0; for (const a of from.filter(a => a.end <= T).sort((x, y) => x.cost - y.cost || x.end - y.end)) { if (k === n) break; if (!good.some(g => g.lv.every((v, i) => a.lv[i] >= v))) { good.push(a); k++; } } };
+  if (T) add(own, 3); const self = good.length; if (T) add(fan, self ? 0 : 1);
+  const gain = a => !r.fit || a.end < r.end, one = own.filter(a => a.txt.length === 1 && !good.includes(a) && gain(a)).sort((x, y) => x.end - y.end).slice(0, self ? 2 : 4), best = [...own].sort((x, y) => x.end - y.end || x.cost - y.cost)[0], win = best && gain(best);
+  const line = a => row(capF(a.txt.join(', ')), a.test ? (a.test === 2 ? 'Обдува такой силы в цехе ещё нет, нужна проверка' : 'Сначала пробная печать') : '', T ? (a.end <= T ? 'успеем, ' : 'поздно на ' + days(a.end - T) + ', ') + dTxt(a.end) : dTxt(a.end), T ? (a.end <= T ? 'gd' : 'wn') : '');
+  let h = '<h2>' + (T ? 'Как успеть' : 'Как быстрее') + '</h2><p class="cap">Только на ' + NMAX + ' роботах, которые есть в цехе</p>';
+  if (T && !self) h += '<p class="lead" style="margin-bottom:8px">' + (win ? 'Своими силами к сроку не успеть. Самое раннее - ' + dTxt(best.end) + '.' : 'Быстрее при таких данных не получится.') + '</p>';
+  h += good.slice(0, self).map(line).join('') + one.map(line).join('');
+  if (win && best.txt.length > 1 && !self) h += line(best);
+  if (T && r.fit) { const bl = !self && win && best.atDl > r.atDl ? best : r, d = tot - bl.atDl; if (d > .5) h += row(bl === r ? 'Ничего не менять, часть заказать на стороне' : 'Заказать на стороне остаток', bl === r ? '' : 'Если сделать всё из строки выше', f(d) + ' м²', 'wn'); }
+  h += good.slice(self).map(line).join('');
+  A.innerHTML = h;
+}
+let sTm; const later = () => { clearTimeout(sTm); sTm = setTimeout(srok, 300); };
+const numZ = s => { const v = String(s ?? '').replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); };
+const inN = v => String(Math.round(v * 100) / 100).replace('.', ',');
+function zones() {
+  const T = $('zT'); T.textContent = ''; const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p.append(e); return e; };
+  $('zM').setAttribute('aria-pressed', zMore);
+  const h = el('div', 'zr h' + (zMore ? ' x' : ''), T); for (const t of ['', 'Зона', 'Площадь, м²', ...(zMore ? ['Напечатано', 'Темп, %'] : []), 'Будет готово', '']) el('span', '', h).textContent = t;
+  S.z.forEach((z, i) => { const r = el('div', 'zr' + (zMore ? ' x' : ''), T), up = el('button', '', r); up.textContent = '↑'; up.title = 'Печатать раньше'; up.setAttribute('aria-label', 'Печатать раньше'); up.style.visibility = i ? '' : 'hidden';
+    up.onclick = () => { S.z.splice(i - 1, 0, S.z.splice(i, 1)[0]); zones(); srok(); };
+    const nm = el('input', 'zn', r); nm.value = z[0]; nm.placeholder = 'Название'; nm.setAttribute('aria-label', 'Название зоны'); nm.oninput = () => { z[0] = nm.value; S.ex = 0; $('zE').hidden = true; keep(); };
+    const num = (k, c, lab, a, b) => { const e = el('input', c, r); e.inputMode = 'decimal'; e.autocomplete = 'off'; e.value = k === 1 && !z[1] ? '' : inN(z[k]); e.setAttribute('aria-label', lab); e.title = lab; e.oninput = () => { const v = e.value.trim() === '' && k < 3 ? 0 : numZ(e.value), ok = v >= a && v <= b; e.classList.toggle('err', !ok); if (ok) { z[k] = v; S.ex = 0; later(); } }; };
+    num(1, 'zq', 'Площадь, м²', 0, 1e6); if (zMore) { num(2, 'zp', 'Уже напечатано, м²', 0, 1e6); num(3, 'zt', 'Темп к панелям МФЗ, %', 5, 1000); }
+    el('div', 'zd', r); const x = el('button', 'zx', r); x.textContent = '×'; x.title = 'Удалить'; x.setAttribute('aria-label', 'Удалить зону'); x.onclick = () => { S.z.splice(i, 1); S.ex = 0; zones(); srok(); };
+    r.onpaste = e => { const t = e.clipboardData.getData('text').trim(); if (!/[\t\n]/.test(t)) return; e.preventDefault(); take(t.split(/\r?\n/).map(q => q.split('\t'))); }; });
+}
+const note = (t, bad) => { const n = $('zN'); n.hidden = !t; n.textContent = t; n.className = 'mn' + (bad ? ' w' : ''); };
+// таблица -> зоны. Этажи одного объекта складываются; нет площади в главном столбце - берётся следующий столбец с площадью
+function take(rows) {
+  const tx = v => String(v ?? '').trim(), isA = t => /м2|м²|площад|кв\.?\s*м/i.test(t), hi = rows.findIndex(r => r.filter(c => tx(c)).length > 1 && r.some(c => /объект|зона|этаж|наимен|назван/i.test(tx(c)) && !isA(tx(c))) && r.some(c => isA(tx(c))));
+  let on = 0, zn = -1, cs;
+  if (hi >= 0) { const H = rows[hi].map(tx); on = H.findIndex(t => /объект|наимен|назван/i.test(t) && !isA(t)); zn = H.findIndex((t, i) => i !== on && /зона|этаж/i.test(t) && !isA(t)); if (on < 0) { on = zn; zn = -1; } cs = H.map((t, i) => i).filter(i => i !== on && i !== zn && isA(H[i])); const m = cs.findIndex(i => /модел/i.test(H[i])); if (m > 0) cs.unshift(cs.splice(m, 1)[0]); }
+  else { const sum = i => rows.reduce((a, r) => a + (numZ(r[i]) || 0), 0); cs = [...Array(Math.max(...rows.map(r => r.length))).keys()].slice(1).filter(sum).sort((a, b) => sum(b) - sum(a)); if (cs[0] > 1) { zn = 1; cs = cs.filter(i => i !== 1); } }
+  const g = new Map(), alt = new Set(); let last = '';
+  for (const r of rows.slice(hi + 1)) { const name = tx(r[on]), z = zn >= 0 ? tx(r[zn]) : ''; if (/^(итог|всего)/i.test(name) || /^(итог|всего)/i.test(z)) { last = ''; continue; } if (name) last = name; if (!last || !name && !z) continue;
+    const c = cs.find(i => numZ(r[i]) > 0); if (c === undefined) continue; if (c !== cs[0]) alt.add(last); const o = g.get(last) || { a:0, z:[] }; o.a += numZ(r[c]); o.z.push(z); g.set(last, o); }
+  if (!g.size) return note('Не нашёл в таблице зоны и площади. Нужны столбцы «Объект» и «Площадь, м²».', 1);
+  S.z = [...g].map(([n, o]) => [o.z.length > 1 && o.z.every(q => /^\d+$/.test(q)) ? n + ', ' + Math.min(...o.z) + '-' + Math.max(...o.z) + ' этаж' : n, Math.round(o.a * 100) / 100, 0, 100]);
+  S.ex = 0; zones(); srok(); note('Загружено зон: ' + g.size + '.' + (alt.size ? ' Площади в основном столбце нет, взята из соседнего: ' + [...alt].join(', ') + '.' : ''));
+}
+// xlsx - это zip с xml внутри; распаковка средствами браузера
+async function xlsx(file) {
+  const b = new Uint8Array(await file.arrayBuffer()), v = new DataView(b.buffer), E = {}; let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip');
+  for (let n = v.getUint16(e + 10, true), p = v.getUint32(e + 16, true); n--;) { const l = v.getUint16(p + 28, true); E[new TextDecoder().decode(b.subarray(p + 46, p + 46 + l))] = [v.getUint16(p + 10, true), v.getUint32(p + 20, true), v.getUint32(p + 42, true)]; p += 46 + l + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+  const xml = async n => { if (!E[n]) return null; const [m, sz, o] = E[n], a = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), d = b.subarray(a, a + sz); return new DOMParser().parseFromString(m ? await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : new TextDecoder().decode(d), 'text/xml'); };
+  const tg = (n, t) => [...n.getElementsByTagNameNS('*', t)], txt = n => tg(n, 't').filter(q => q.parentNode.localName !== 'rPh').map(q => q.textContent).join(''), ss = await xml('xl/sharedStrings.xml'), str = ss ? tg(ss, 'si').map(txt) : [];
+  const wb = await xml('xl/workbook.xml'), rl = await xml('xl/_rels/workbook.xml.rels'), to = Object.fromEntries(tg(rl, 'Relationship').map(q => [q.getAttribute('Id'), q.getAttribute('Target')])); let first = null;
+  for (const s of tg(wb, 'sheet')) { if (s.getAttribute('state') && s.getAttribute('state') !== 'visible') continue; const t = to[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')] || '', x = await xml(t[0] === '/' ? t.slice(1) : 'xl/' + t); if (!x) continue;
+    const rows = tg(x, 'row').map(r => { const a = []; for (const c of tg(r, 'c')) { const i = [...(c.getAttribute('r') || '').replace(/\d/g, '')].reduce((q, h) => q * 26 + h.charCodeAt(0) - 64, 0) - 1, w = tg(c, 'v')[0]?.textContent ?? '', y = c.getAttribute('t'); a[i < 0 ? a.length : i] = y === 's' ? str[+w] : y === 'inlineStr' ? txt(c) : y === 'e' ? '' : w; } return Array.from(a, q => q ?? ''); });
+    first = first || rows; if (rows.some(r => r.some(c => /объект|зона/i.test(c)) && r.some(c => /м2|м²|площад|кв\.?\s*м/i.test(c)))) return rows; }
+  return first || [];
+}
+async function load(file) { if (!file) return; try { take(await xlsx(file)); } catch (e) { note('Не удалось прочитать файл. Нужен Excel в формате .xlsx.', 1); } }
+$('zA').onclick = () => { S.z.push(['', 0, 0, 100]); S.ex = 0; zones(); srok(); const q = document.querySelectorAll('#zT .zn'); q[q.length - 1].focus(); };
+$('zF').onclick = () => $('zI').click(); $('zI').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+$('zM').onclick = () => { zMore = !zMore; zones(); srok(); }; $('zC').onclick = () => { S.z = [['', 0, 0, 100]]; S.ex = 0; note(''); zones(); srok(); };
+$('zD').ondragover = e => { e.preventDefault(); $('zD').classList.add('drop'); }; $('zD').ondragleave = () => $('zD').classList.remove('drop'); $('zD').ondrop = e => { e.preventDefault(); $('zD').classList.remove('drop'); load(e.dataTransfer.files[0]); };
+document.querySelector('[data-o=mat]').innerHTML = Object.entries(MATS).map(([k, a]) => '<button data-v="' + k + '">' + a[0] + '</button>').join('');
+$('sF').innerHTML = SF.map(([k, n, u, t]) => '<label title="' + t + '"><span>' + n + '</span><input id="s_' + k + '" inputmode="decimal" autocomplete="off"><em>' + u + '</em></label>').join('');
+document.querySelectorAll('#pC .seg[data-o]').forEach(g => { g.onclick = e => { const v = e.target.dataset.v, o = g.dataset.o; if (!v) return; S[o] = o === 'H' ? +v : v; if (o === 'mat') { const p = pack(v); if (!p.bad) { S.s = p.start; $('s_s').value = inN(S.s); } } srok(); }; });
+$('sNi').onchange = e => { S.night = e.target.checked ? 1 : 0; srok(); };
+for (const [k, , , , a, b] of [['N', '', '', '', 1, NMAX], ['s', '', '', '', 10, 900], ...SF]) { const e = $('s_' + k); e.oninput = () => { const v = numZ(e.value), ok = v >= a && v <= b && (k !== 'N' || v % 1 === 0); e.classList.toggle('err', !ok); e.title = ok ? '' : 'Введите число от ' + inN(a) + ' до ' + f(b); if (ok) { S[k] = v; later(); } }; e.onblur = () => { if (e.classList.contains('err')) { e.value = inN(S[k]); e.classList.remove('err'); } }; }
+for (const k of ['start', 'dl']) $('s_' + k).onchange = e => { const v = dIso(e.target.value); if (v || k === 'dl' && !e.target.value) { S[k] = v; srok(); } else e.target.value = S[k] ? isoD(S[k]) : ''; };
+$('s_off').oninput = e => { const q = offSet(e.target.value); e.target.classList.toggle('err', !!q.bad); if (!q.bad) { S.off = e.target.value.trim(); later(); } };
+function srokShow() { zones(); for (const k of ['N', 's', ...SF.map(a => a[0])]) $('s_' + k).value = inN(S[k]); $('s_start').value = isoD(S.start); $('s_dl').value = S.dl ? isoD(S.dl) : ''; $('s_off').value = S.off; $('sNi').checked = !!S.night; srok(); }
+anBtn(); render(); if (location.hash === '#material') tab(true); if (location.hash === '#srok') tab('srok'); requestAnimationFrame(anLoop);
 </script>
 </body>
 </html>
